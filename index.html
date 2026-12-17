@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The .NET Senior Playbook — 215 Interview Questions & Answers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    pre, code { font-family: 'JetBrains Mono', monospace; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    /* Accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    /* Code Block Styling */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      margin-top: 0.75rem;
+    }
+    .dark .code-block {
+      background: #090d16;
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+    .answer-body p { margin-bottom: 0.65rem; }
+    .answer-body p:last-child { margin-bottom: 0; }
+    .answer-body ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.65rem; }
+    .answer-body li { margin-bottom: 0.3rem; }
+    .answer-body strong { font-weight: 600; }
+    .answer-body code:not(pre code) {
+      background: rgba(139, 92, 246, 0.12);
+      color: #7c3aed;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.85em;
+    }
+    .dark .answer-body code:not(pre code) {
+      background: rgba(167, 139, 250, 0.16);
+      color: #c4b5fd;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#0b0f19]/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm shrink-0">.N</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">The .NET Senior Playbook</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">215 Interview Questions &amp; Senior-Level Answers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Progress Pill -->
+        <div class="hidden sm:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700/70">
+          <div class="w-20 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="headerProgressText" class="text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">0/215</span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1600px] w-full mx-auto flex-1 flex relative">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-16 left-0 z-50 lg:z-20 w-72 sm:w-80 h-screen lg:h-[calc(100vh-4rem)] bg-white dark:bg-[#0e1422] border-r border-slate-200 dark:border-slate-800/80 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between lg:hidden">
+        <span class="font-bold text-sm">Navigation</span>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>Saved in localStorage</span>
+        <button id="resetProgressBtn" class="text-rose-500 hover:text-rose-600 font-medium">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Controls Card -->
+      <section class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row gap-3 md:items-center justify-between mb-4">
+          <!-- Live Search -->
+          <div class="relative flex-1 max-w-xl">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+            <input id="searchInput" type="text" placeholder="Search questions, answers, keywords (e.g. Span, JWT, Polly, GC)..." class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0b0f19] focus:outline-none focus:ring-2 focus:ring-brand-500 transition" />
+            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="filterUnmasteredBtn" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Unmastered Only</button>
+            <button id="filterBookmarkedBtn" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Bookmarked</button>
+            <button id="toggleAllBtn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white transition shadow-sm">Expand All</button>
+          </div>
+        </div>
+
+        <!-- Bucket Filter Chips -->
+        <div class="flex flex-wrap items-center gap-2" id="bucketChips">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Mobile Progress Bar & Stats -->
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-3">
+            <span>Showing <strong id="visibleCount" class="text-slate-800 dark:text-slate-200">215</strong> of 215 questions</span>
+            <span class="hidden sm:inline">•</span>
+            <span>Mastered: <strong id="masteredCount" class="text-emerald-600 dark:text-emerald-400">0</strong></span>
+            <span>Bookmarked: <strong id="bookmarkedCount" class="text-amber-500">0</strong></span>
+          </div>
+          <div id="activeChapterIndicator" class="hidden items-center gap-1.5 bg-brand-500/10 text-brand-600 dark:text-brand-300 px-2.5 py-1 rounded-full font-medium">
+            <span id="activeChapterText"></span>
+            <button id="clearChapterBtn" class="hover:text-brand-800 dark:hover:text-white">&times;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl">
+        <div class="text-4xl mb-3">🔍</div>
+        <h3 class="text-base font-bold mb-1">No matching questions found</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try clearing your search or adjusting your active filters.</p>
+        <button id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">Reset All Filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Toast / Custom Modal (No alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <h3 class="text-base font-bold mb-2">Reset Study Progress?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">This will clear all your mastered checkmarks and bookmarks from this browser.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="confirmResetBtn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: Buckets & All 215 Senior .NET Interview Questions & Answers
+    // =========================================================================
+    const BUCKETS = [
+      { id: 1, name: "C# and .NET", range: "Q1–Q75", color: "from-violet-500 to-purple-600" },
+      { id: 2, name: "ASP.NET Core and EF Core", range: "Q76–Q145", color: "from-blue-500 to-cyan-600" },
+      { id: 3, name: "Caching, Scheduling, Messaging & Security", range: "Q146–Q185", color: "from-emerald-500 to-teal-600" },
+      { id: 4, name: "System Design and Architecture", range: "Q186–Q215", color: "from-amber-500 to-orange-600" }
+    ];
+
+    const QUESTIONS = [
+      // ---------------- BUCKET 1: C# AND .NET (Q1–Q75) ----------------
+      // Ch 1 - Types and Type System
+      {
+        id: 1, bucket: 1, ch: "Ch 1 — Types and Type System",
+        q: "What is the difference between a value type and a reference type in C#?",
+        a: `<p><strong>Value types</strong> (<code>struct</code>, <code>enum</code>, primitives like <code>int</code>, <code>double</code>, <code>bool</code>) store their data directly. When stored as local variables they usually live on the <strong>stack</strong> (or inline inside a containing class/array on the heap). Copying a value type copies the actual data.</p>
+        <p><strong>Reference types</strong> (<code>class</code>, <code>string</code>, <code>delegate</code>, arrays) allocate their object data on the <strong>managed heap</strong>; variables hold a reference (pointer) to that object. Copying copies the reference, so two variables can mutate the same object.</p>
+        <pre class="code-block"><code>int a = 10; int b = a; b = 20;        // a is still 10 (value copy)
+var p1 = new Person("Ada");
+var p2 = p1; p2.Name = "Bob";        // p1.Name is now "Bob" (reference copy)</code></pre>`
+      },
+      {
+        id: 2, bucket: 1, ch: "Ch 1 — Types and Type System",
+        q: "What is the difference between float, double, and decimal and when would you use each?",
+        a: `<ul>
+          <li><code>float</code> (32-bit, ~6–9 digits precision) — binary floating-point (IEEE 754). Use for graphics, shaders, audio, or ML where memory/SIMD throughput matters more than exact decimal representation.</li>
+          <li><code>double</code> (64-bit, ~15–17 digits precision) — default binary floating-point. Use for scientific, engineering, and general mathematical calculations.</li>
+          <li><code>decimal</code> (128-bit, 28–29 digits precision) — base-10 floating-point. Slower and larger, but avoids binary rounding errors (e.g., <code>0.1 + 0.2 == 0.3</code>). <strong>Always use for money/financial calculations.</strong></li>
+        </ul>`
+      },
+      {
+        id: 3, bucket: 1, ch: "Ch 1 — Types and Type System",
+        q: "What is the difference between string and StringBuilder, and when is each appropriate?",
+        a: `<p><code>string</code> is <strong>immutable</strong>. Every modification (concatenation, replace, substring) allocates a new string on the heap and copies characters. It is thread-safe, great for few operations, and supports string interning.</p>
+        <p><code>StringBuilder</code> maintains a mutable internal <code>char[]</code> buffer that grows dynamically, avoiding intermediate string allocations. Use it when concatenating strings in a <strong>loop</strong> or building large strings dynamically. For a fixed, small number of concatenations, string interpolation (<code>$"..."</code>) uses <code>DefaultInterpolatedStringHandler</code> (C# 10+) which is often faster than <code>StringBuilder</code>.</p>`
+      },
+      {
+        id: 4, bucket: 1, ch: "Ch 1 — Types and Type System",
+        q: "What is boxing and unboxing? Show a small example and explain the cost.",
+        a: `<p><strong>Boxing</strong> wraps a value type inside a heap-allocated <code>object</code> (or interface) instance, copying its value to the heap. <strong>Unboxing</strong> extracts the value type back from the object with a runtime type check and copies it back.</p>
+        <p><strong>Cost:</strong> Heap allocation + GC pressure + memory copy + type-check overhead. In hot loops, boxing kills throughput. Generics (<code>List&lt;int&gt;</code> instead of <code>ArrayList</code>) eliminate boxing.</p>
+        <pre class="code-block"><code>int x = 42;
+object boxed = x;     // Boxing (heap allocation)
+int unboxed = (int)boxed; // Unboxing (cast check + copy)</code></pre>`
+      },
+      {
+        id: 5, bucket: 1, ch: "Ch 1 — Types and Type System",
+        q: "What is a ref struct? What restrictions apply and what problem does it solve?",
+        a: `<p>A <code>ref struct</code> (like <code>Span&lt;T&gt;</code> or <code>Utf8JsonReader</code>) is guaranteed to live <strong>only on the stack</strong> and never on the managed heap.</p>
+        <p><strong>Problem solved:</strong> Enables safe, zero-allocation slicing over stack memory, managed arrays, or unmanaged memory without breaking GC safety (interior pointers can't survive on the heap).</p>
+        <p><strong>Restrictions:</strong> Cannot be boxed, cannot be a field of a regular <code>class</code> or non-ref <code>struct</code>, cannot be captured by lambdas/closures, cannot be used in <code>async</code> methods (across <code>await</code>) or iterators (<code>yield</code>), and historically couldn't implement interfaces (relaxed partially in C# 13 with <code>allows ref struct</code>).</p>`
+      },
+
+      // Ch 2 - Operators, Statements, Expressions
+      {
+        id: 6, bucket: 1, ch: "Ch 2 — Operators, Statements, Expressions",
+        q: "What is the null-coalescing operator (??) and the null-conditional operator (?.)?",
+        a: `<p><code>?.</code> (null-conditional / Elvis operator) short-circuits member access or indexing (<code>?[]</code>) and evaluates to <code>null</code> if the receiver is <code>null</code>, instead of throwing <code>NullReferenceException</code>.</p>
+        <p><code>??</code> (null-coalescing) returns the left operand if non-null, otherwise evaluates and returns the right operand. <code>??=</code> assigns only if the left operand is <code>null</code>.</p>
+        <pre class="code-block"><code>var city = customer?.Address?.City ?? "Unknown";
+cache ??= LoadCache();</code></pre>`
+      },
+      {
+        id: 7, bucket: 1, ch: "Ch 2 — Operators, Statements, Expressions",
+        q: "What does a foreach loop compile to under the hood?",
+        a: `<p><code>foreach</code> uses <strong>duck typing</strong> first, not just <code>IEnumerable&lt;T&gt;</code>. The compiler looks for a public <code>GetEnumerator()</code> method returning a type with a <code>Current</code> property and a <code>MoveNext()</code> method returning <code>bool</code> (this avoids boxing struct enumerators like <code>List&lt;T&gt;.Enumerator</code>). Only if not found does it fall back to <code>IEnumerable&lt;T&gt;</code> / <code>IEnumerable</code>.</p>
+        <p>If the enumerator implements <code>IDisposable</code>, the compiler wraps the loop in a <code>try/finally</code> that calls <code>Dispose()</code>. For arrays and <code>Span&lt;T&gt;</code>, the compiler optimizes <code>foreach</code> into a simple indexed <code>for</code> loop.</p>`
+      },
+
+      // Ch 3 - OOP: Classes, Inheritance, Polymorphism
+      {
+        id: 8, bucket: 1, ch: "Ch 3 — OOP: Classes, Inheritance, Polymorphism",
+        q: "What is the difference between an abstract class and an interface?",
+        a: `<ul>
+          <li><strong>Abstract class:</strong> Defines an <em>"is-a"</em> relationship. Supports single inheritance only, instance fields/state, constructors, access modifiers on members, and shared base implementation.</li>
+          <li><strong>Interface:</strong> Defines a <em>"can-do"</em> contract. A class/struct can implement multiple interfaces. Supports default interface implementations (C# 8+) and static abstract members (C# 11+), but cannot hold instance fields or constructors.</li>
+        </ul>
+        <p>Use an <strong>abstract class</strong> when sharing state and base lifecycle across closely related types. Use an <strong>interface</strong> for decoupling, DI, polymorphism across unrelated types, and testability.</p>`
+      },
+      {
+        id: 9, bucket: 1, ch: "Ch 3 — OOP: Classes, Inheritance, Polymorphism",
+        q: "What is polymorphism, and how does C# support it via virtual / override?",
+        a: `<p>Polymorphism allows treating derived types through a base class or interface reference while executing the derived type's behavior at runtime (dynamic dispatch).</p>
+        <p>In C#, a base member must opt-in with <code>virtual</code> (or <code>abstract</code>). A derived class replaces the implementation using <code>override</code>. Calling the method on a base-typed variable invokes the most derived override based on the runtime object type. Using <code>new</code> instead of <code>override</code> only <em>hides</em> the member (compile-time dispatch).</p>`
+      },
+      {
+        id: 10, bucket: 1, ch: "Ch 3 — OOP: Classes, Inheritance, Polymorphism",
+        q: "What is a primary constructor (C# 12) and how does it differ from a traditional constructor?",
+        a: `<p>A primary constructor declares constructor parameters directly on the class/struct signature. Those parameters are in scope throughout the entire type body (for field/property initializers and methods).</p>
+        <p><strong>Key differences:</strong> Unlike <code>record</code> primary constructors, class/struct primary constructor parameters do <strong>not</strong> automatically generate public properties. If captured in a method, the compiler synthesizes a private mutable field (avoid double-storage if you also assign to a property!). Also, primary constructor parameters can be reassigned inside the class body.</p>
+        <pre class="code-block"><code>public class OrderService(IOrderRepo repo, ILogger&lt;OrderService&gt; log)
+{
+    public Task&lt;Order?&gt; GetAsync(int id) =&gt; repo.FindAsync(id);
+}</code></pre>`
+      },
+      {
+        id: 11, bucket: 1, ch: "Ch 3 — OOP: Classes, Inheritance, Polymorphism",
+        q: "What are init-only setters and what problem do they solve?",
+        a: `<p><code>init</code> accessors (C# 9) allow a property to be set <strong>only during object construction</strong> (constructor or object initializer) and make it read-only afterward.</p>
+        <p><strong>Problem solved:</strong> They let you use clean, readable object initializer syntax while preserving immutability — without needing telescoping constructors with many parameters. Combined with <code>required</code> (C# 11), the compiler enforces that callers supply mandatory properties.</p>`
+      },
+      {
+        id: 12, bucket: 1, ch: "Ch 3 — OOP: Classes, Inheritance, Polymorphism",
+        q: "How does the runtime dispatch a virtual call (vtable lookup) vs. an interface call?",
+        a: `<p><strong>Virtual call (vtable):</strong> Each type has a method table (vtable) where overridden methods occupy fixed slots. A virtual call is a fast, constant-time pointer dereference: <code>obj.MethodTable[slot]</code>.</p>
+        <p><strong>Interface call:</strong> Because a class can implement many interfaces at different inheritance depths, the slot index isn't globally fixed. The CLR uses <strong>Virtual Stub Dispatch (VSD)</strong> with inline caches (monomorphic/polymorphic stub) or dictionary lookup on cache miss — slightly slower than a vtable call, though JIT devirtualization (especially with dynamic PGO and <code>sealed</code> classes) can eliminate the overhead entirely.</p>`
+      },
+
+      // Ch 4 - Records, Anonymous Types, Tuples
+      {
+        id: 13, bucket: 1, ch: "Ch 4 — Records, Anonymous Types, Tuples",
+        q: "What is a record in C# and how does it differ from a class?",
+        a: `<p>A <code>record</code> (<code>record class</code> by default) is a reference type designed for <strong>immutable data models / DTOs / value objects</strong>. Compared to a regular <code>class</code>, the compiler automatically synthesizes:</p>
+        <ul>
+          <li>Value-based equality (<code>Equals</code>, <code>GetHashCode</code>, <code>==</code>, <code>!=</code>).</li>
+          <li>Non-destructive mutation via the <code>with</code> expression (shallow copy with modified properties).</li>
+          <li>A readable <code>ToString()</code> printing type and property values.</li>
+          <li>Positional syntax with <code>init</code> properties and a <code>Deconstruct</code> method.</li>
+        </ul>`
+      },
+      {
+        id: 14, bucket: 1, ch: "Ch 4 — Records, Anonymous Types, Tuples",
+        q: "How does equality work for records compared to classes?",
+        a: `<p><strong>Classes</strong> use <strong>reference equality</strong> by default: two instances are equal only if they point to the exact same object in memory (unless <code>Equals</code>/<code>==</code> are overridden).</p>
+        <p><strong>Records</strong> use <strong>value equality</strong>: two instances are equal if they have the exact same runtime type (checked via <code>EqualityContract</code>) <em>and</em> all their fields/properties have equal values. Note that collection properties inside records still compare by reference unless handled manually.</p>`
+      },
+      {
+        id: 15, bucket: 1, ch: "Ch 4 — Records, Anonymous Types, Tuples",
+        q: "When would you prefer a record struct over a record class?",
+        a: `<p>Prefer <code>record struct</code> (especially <code>readonly record struct</code>) for <strong>small, short-lived value objects</strong> (typically &le; 16–24 bytes, e.g., coordinates, money amounts, strongly-typed IDs like <code>Guid</code>/<code>int</code> wrappers) in hot paths where avoiding heap allocation and GC pressure matters.</p>
+        <p>Prefer <code>record class</code> when the type is larger (to avoid expensive struct copies), needs inheritance, represents a nullable entity cleanly, or is passed frequently across APIs.</p>`
+      },
+
+      // Ch 5 - Generics and Variance
+      {
+        id: 16, bucket: 1, ch: "Ch 5 — Generics and Variance",
+        q: "What are generic constraints and what kinds are available?",
+        a: `<p>Generic constraints (<code>where T : ...</code>) restrict which type arguments callers can supply, allowing the generic code to safely use members of that constraint at compile time.</p>
+        <ul>
+          <li><code>where T : class</code> / <code>struct</code> / <code>unmanaged</code> / <code>notnull</code></li>
+          <li><code>where T : BaseClass</code> or <code>IInterface</code></li>
+          <li><code>where T : new()</code> (parameterless public constructor)</li>
+          <li><code>where T : U</code> (naked type constraint — T derives from U)</li>
+          <li><code>where T : allows ref struct</code> (C# 13)</li>
+        </ul>`
+      },
+      {
+        id: 17, bucket: 1, ch: "Ch 5 — Generics and Variance",
+        q: "Explain covariance and contravariance with in and out — give an example with IEnumerable<T> and Action<T>.",
+        a: `<p>Variance applies only to generic <strong>interfaces and delegates</strong> with reference types:</p>
+        <ul>
+          <li><strong>Covariance (<code>out T</code>):</strong> <code>T</code> is only <em>returned</em> (producer). You can assign a more derived type to a less derived type. Example: <code>IEnumerable&lt;Dog&gt;</code> &rarr; <code>IEnumerable&lt;Animal&gt;</code>.</li>
+          <li><strong>Contravariance (<code>in T</code>):</strong> <code>T</code> is only <em>accepted</em> (consumer). You can assign a less derived type to a more derived type. Example: <code>Action&lt;Animal&gt;</code> &rarr; <code>Action&lt;Dog&gt;</code>.</li>
+        </ul>
+        <pre class="code-block"><code>IEnumerable&lt;Dog&gt; dogs = new List&lt;Dog&gt;();
+IEnumerable&lt;Animal&gt; animals = dogs;          // Covariance (out)
+Action&lt;Animal&gt; feedAnimal = a =&gt; { };
+Action&lt;Dog&gt; feedDog = feedAnimal;            // Contravariance (in)</code></pre>`
+      },
+      {
+        id: 18, bucket: 1, ch: "Ch 5 — Generics and Variance",
+        q: "How does the JIT specialize generic code for value types vs. reference types? What is the performance impact?",
+        a: `<p><strong>For value types:</strong> The JIT generates a <strong>distinct native code specialization</strong> for every unique value type (e.g., <code>List&lt;int&gt;</code> and <code>List&lt;double&gt;</code> get separate machine code). This eliminates boxing, allows inlining, and optimizes exact struct layouts — fast, but increases JIT time and code size.</p>
+        <p><strong>For reference types:</strong> All reference types are pointer-sized, so the JIT generates <strong>one shared native implementation</strong> (canonical sharing, e.g., <code>List&lt;string&gt;</code> and <code>List&lt;Order&gt;</code> share code). This saves memory and JIT overhead.</p>`
+      },
+
+      // Ch 6 - Collections
+      {
+        id: 19, bucket: 1, ch: "Ch 6 — Collections",
+        q: "What is the difference between IEnumerable<T> and ICollection<T>?",
+        a: `<p><code>IEnumerable&lt;T&gt;</code> is the minimal read-only forward-iteration contract (<code>GetEnumerator()</code>). It may represent a deferred query or infinite stream and does not guarantee a known <code>Count</code>.</p>
+        <p><code>ICollection&lt;T&gt;</code> extends <code>IEnumerable&lt;T&gt;</code> and represents a materialized collection with <code>Count</code>, <code>IsReadOnly</code>, <code>Add</code>, <code>Remove</code>, <code>Clear</code>, and <code>Contains</code>. Use <code>IEnumerable&lt;T&gt;</code> for input parameters you only iterate once; use <code>IReadOnlyCollection&lt;T&gt;</code> / <code>IReadOnlyList&lt;T&gt;</code> when you need <code>Count</code>/indexing without mutation.</p>`
+      },
+      {
+        id: 20, bucket: 1, ch: "Ch 6 — Collections",
+        q: "What are concurrent collections in .NET? Name a few and their use cases.",
+        a: `<p>Located in <code>System.Collections.Concurrent</code>, they provide thread-safe operations without manual external locking:</p>
+        <ul>
+          <li><code>ConcurrentDictionary&lt;K,V&gt;</code>: In-memory caches, shared lookups, thread-safe counters.</li>
+          <li><code>ConcurrentQueue&lt;T&gt;</code>: Lock-free FIFO queues (e.g., logging buffers, producer/consumer).</li>
+          <li><code>ConcurrentStack&lt;T&gt;</code>: Lock-free LIFO stacks (e.g., object pools).</li>
+          <li><code>ConcurrentBag&lt;T&gt;</code>: Unordered thread-local collection optimized when the same thread produces and consumes.</li>
+          <li><code>BlockingCollection&lt;T&gt;</code>: Bounded/blocking producer-consumer wrapper (legacy; prefer <code>Channel&lt;T&gt;</code> for async).</li>
+        </ul>`
+      },
+      {
+        id: 21, bucket: 1, ch: "Ch 6 — Collections",
+        q: "What is a FrozenSet<T> / FrozenDictionary<TKey, TValue> and when does it outperform a regular dictionary?",
+        a: `<p>Introduced in .NET 8 (<code>System.Collections.Frozen</code>), these are <strong>immutable</strong> collections optimized for <strong>extremely fast reads</strong> at the cost of a slower creation time.</p>
+        <p>At construction, they analyze the exact key distribution (e.g., string lengths, hash collisions, perfect hashing) to pick the fastest lookup strategy. Use them for static lookup tables created once at startup and read millions of times (configuration keys, route maps, feature flags).</p>`
+      },
+      {
+        id: 22, bucket: 1, ch: "Ch 6 — Collections",
+        q: "Explain how Dictionary<TKey, TValue> is implemented internally and what affects its lookup performance.",
+        a: `<p>It uses two arrays: <code>int[] _buckets</code> (maps hash % bucket count to the head index) and <code>Entry[] _entries</code> (stores hashCode, next index for chaining, key, value). Lookups are O(1) average.</p>
+        <p><strong>What affects performance:</strong> Quality of <code>GetHashCode()</code> (collisions degrade to linked-list traversal), load factor/resizing (growing rehashes all entries), using a good <code>IEqualityComparer&lt;T&gt;</code> (e.g., <code>StringComparer.Ordinal</code>), and struct keys implementing <code>IEquatable&lt;T&gt;</code> to avoid boxing.</p>`
+      },
+      {
+        id: 23, bucket: 1, ch: "Ch 6 — Collections",
+        q: "How does ConcurrentDictionary handle concurrent updates internally? Explain its locking strategy.",
+        a: `<p>It uses <strong>lock striping</strong>: an array of lock objects guards disjoint subsets (stripes) of buckets. Writes only lock the stripe for that key's hash, allowing concurrent updates to different stripes.</p>
+        <p><strong>Reads</strong> (<code>TryGetValue</code>) are completely <strong>lock-free</strong> using volatile reads on immutable node chains. Caution: the factory delegate in <code>GetOrAdd(key, factory)</code> runs <em>outside</em> the lock, so it may execute more than once concurrently under contention.</p>`
+      },
+
+      // Ch 7 - Delegates, Events, Lambdas
+      {
+        id: 24, bucket: 1, ch: "Ch 7 — Delegates, Events, Lambdas",
+        q: "What is the difference between a delegate and an event?",
+        a: `<p>A <strong>delegate</strong> is a type-safe function pointer reference. Anyone with access to a public delegate field can invoke it or overwrite all subscribers with <code>=</code>.</p>
+        <p>An <strong>event</strong> wraps a delegate with encapsulation: external callers can <em>only</em> subscribe (<code>+=</code>) or unsubscribe (<code>-=</code>). Only the declaring class can invoke the event or clear it. Events implement the publisher-subscriber pattern safely.</p>`
+      },
+      {
+        id: 25, bucket: 1, ch: "Ch 7 — Delegates, Events, Lambdas",
+        q: "What is a closure and what are the captured-variable rules?",
+        a: `<p>A closure is a lambda/anonymous function that captures variables from its enclosing scope. The compiler lifts those captured variables into a <strong>hidden heap-allocated class</strong> (display class), extending their lifetime as long as the delegate lives.</p>
+        <p><strong>Key rule:</strong> Variables are captured <strong>by reference</strong>, not by value at the moment of capture. Inside a classic <code>for</code> loop, all lambdas share the same loop variable (copy it to a local inside the loop). In modern C# <code>foreach</code>, the variable is scoped per iteration.</p>`
+      },
+      {
+        id: 26, bucket: 1, ch: "Ch 7 — Delegates, Events, Lambdas",
+        q: "What is an expression tree and how does it differ from a delegate?",
+        a: `<p>A <strong>delegate</strong> (<code>Func&lt;T, bool&gt;</code>) is compiled executable IL code.</p>
+        <p>An <strong>expression tree</strong> (<code>Expression&lt;Func&lt;T, bool&gt;&gt;</code>) represents that code as an in-memory <strong>data structure (AST)</strong>. Libraries like EF Core inspect the tree and translate it into SQL, or you can dynamically rewrite and call <code>.Compile()</code> to turn it into a delegate at runtime.</p>`
+      },
+      {
+        id: 27, bucket: 1, ch: "Ch 7 — Delegates, Events, Lambdas",
+        q: "What is a multicast delegate and what happens if one handler throws?",
+        a: `<p>Every delegate in .NET inherits from <code>MulticastDelegate</code> and maintains an invocation list. Combining delegates with <code>+</code>/<code>+=</code> executes handlers sequentially in subscription order.</p>
+        <p><strong>If a handler throws:</strong> Execution stops immediately and <strong>subsequent handlers are never called</strong>. If you need fault isolation, manually iterate <code>GetInvocationList()</code> and wrap each call in a <code>try/catch</code>.</p>`
+      },
+
+      // Ch 8 - LINQ
+      {
+        id: 28, bucket: 1, ch: "Ch 8 — LINQ",
+        q: "What is the difference between IEnumerable<T> and IQueryable<T> in LINQ?",
+        a: `<p><code>IEnumerable&lt;T&gt;</code> executes in-memory (LINQ to Objects) using <code>Func&lt;...&gt;</code> delegates. Calling it on a database pulls <strong>all rows into memory</strong> before filtering.</p>
+        <p><code>IQueryable&lt;T&gt;</code> extends <code>IEnumerable&lt;T&gt;</code> and stores <code>Expression&lt;Func&lt;...&gt;&gt;</code> trees. A query provider (like EF Core) translates the entire expression tree into a single optimized remote query (e.g., SQL <code>WHERE</code>/<code>ORDER BY</code>) executed on the database server.</p>`
+      },
+      {
+        id: 29, bucket: 1, ch: "Ch 8 — LINQ",
+        q: "What is deferred execution in LINQ? Give an example where it matters.",
+        a: `<p>LINQ operators like <code>Where</code>, <code>Select</code>, and <code>OrderBy</code> do not execute when defined; they only execute when <strong>iterated</strong> (<code>foreach</code>) or materialized (<code>ToList()</code>, <code>First()</code>, <code>Count()</code>).</p>
+        <p><strong>Why it matters:</strong> Iterating a deferred query twice executes the filter/DB query twice (or sees mutated source data). Also, returning a deferred <code>IQueryable</code> after disposing a <code>DbContext</code> throws <code>ObjectDisposedException</code>.</p>`
+      },
+      {
+        id: 30, bucket: 1, ch: "Ch 8 — LINQ",
+        q: "What is IAsyncEnumerable<T> and how do you consume it with await foreach?",
+        a: `<p><code>IAsyncEnumerable&lt;T&gt;</code> represents an asynchronous stream that produces items one-by-one as they arrive (e.g., streaming rows from a DB, paginated APIs, or SignalR/gRPC streams) without buffering the entire dataset in memory.</p>
+        <pre class="code-block"><code>await foreach (var item in stream.WithCancellation(ct))
+{
+    await ProcessAsync(item, ct);
+}</code></pre>`
+      },
+      {
+        id: 31, bucket: 1, ch: "Ch 8 — LINQ",
+        q: "How does the LINQ provider for EF Core translate expression trees to SQL?",
+        a: `<p>EF Core builds a <code>QueryProvider</code> that receives the <code>Expression</code> tree. It runs a pipeline of <code>ExpressionVisitor</code> passes: parameter extraction, funcletization (evaluating local variables), mapping LINQ calls to relational SQL AST nodes (<code>SelectExpression</code>), applying query filters/includes, optimizing redundant joins, and finally generating parameterized SQL for the target database provider.</p>`
+      },
+      {
+        id: 32, bucket: 1, ch: "Ch 8 — LINQ",
+        q: "Why is Count() > 0 worse than Any() on an IEnumerable<T> and are there cases where it's fine?",
+        a: `<p>On a general <code>IEnumerable&lt;T&gt;</code>, <code>Count()</code> iterates through the <strong>entire sequence</strong> to count every item, whereas <code>Any()</code> stops immediately after the <strong>first item</strong> (O(1) vs O(n)). On SQL/EF Core, <code>Any()</code> emits <code>EXISTS(...)</code> instead of scanning to count all rows.</p>
+        <p><strong>When it's fine:</strong> On collections implementing <code>ICollection&lt;T&gt;</code> / <code>IReadOnlyCollection&lt;T&gt;</code>, <code>Count()</code> reads the cached <code>Count</code> property in O(1), and checking <code>list.Count &gt; 0</code> directly avoids even interface/enumerator dispatch.</p>`
+      },
+
+      // Ch 9 - Pattern Matching
+      {
+        id: 33, bucket: 1, ch: "Ch 9 — Pattern Matching",
+        q: "What is a list pattern (C# 11) and what does it enable?",
+        a: `<p>List patterns let you match arrays, lists, or <code>Span&lt;T&gt;</code> against a sequence of element patterns, supporting discards (<code>_</code>), slice patterns (<code>..</code>), and variable capture.</p>
+        <pre class="code-block"><code>var result = numbers switch
+{
+    [] => "Empty",
+    [var single] => $"One: {single}",
+    [1, .. var middle, 9] => $"Starts 1, ends 9, {middle.Length} in between",
+    _ => "Other"
+};</code></pre>`
+      },
+
+      // Ch 10 - Nullable Reference Types
+      {
+        id: 34, bucket: 1, ch: "Ch 10 — Nullable Reference Types",
+        q: "What is the runtime behavior of nullable reference types — is the annotation enforced at runtime?",
+        a: `<p><strong>No.</strong> Nullable Reference Types (NRTs) are purely a <strong>compile-time static analysis feature</strong>. At runtime, <code>string</code> and <code>string?</code> are identical IL types. The compiler emits <code>[Nullable]</code> attributes for metadata, and issues warnings if flow analysis detects possible nulls, but will not throw or block a null value at runtime unless you add explicit guard clauses (<code>ArgumentNullException.ThrowIfNull</code>).</p>`
+      },
+
+      // Ch 11 - C# Error Handling
+      {
+        id: 35, bucket: 1, ch: "Ch 11 — C# Error Handling",
+        q: "What is the difference between throw ex and throw inside a catch block?",
+        a: `<p><code>throw;</code> (bare rethrow) preserves the <strong>original stack trace</strong>, pointing straight to the method and line that originally threw.</p>
+        <p><code>throw ex;</code> <strong>resets the stack trace</strong> to the current catch block, destroying the diagnostic origin of the bug. Always use <code>throw;</code> when rethrowing, or wrap in a new exception with <code>ex</code> as the <code>InnerException</code>.</p>`
+      },
+      {
+        id: 36, bucket: 1, ch: "Ch 11 — C# Error Handling",
+        q: "What is the cost of throwing exceptions in .NET, and why should you avoid using them for control flow?",
+        a: `<p>A <code>try/catch</code> block itself is virtually free when no exception occurs. However, <strong>throwing</strong> an exception is expensive because the CLR must allocate the exception object, capture and symbolize stack frames, walk the call stack for matching handlers, run <code>finally</code> blocks, and notify debuggers/profilers.</p>
+        <p>For expected failures (parsing, missing records, validation), use the <strong>Try-pattern</strong> (<code>TryParse</code>) or a <strong>Result pattern</strong> instead.</p>`
+      },
+      {
+        id: 37, bucket: 1, ch: "Ch 11 — C# Error Handling",
+        q: "How does the CLR unwind the stack when an exception is thrown? What does the JIT do at try/catch boundaries?",
+        a: `<p>The CLR uses a <strong>two-pass exception model</strong>: in Pass 1 (search), it consults metadata exception-handling tables (emitted by the JIT outside the hot code path) to find a matching <code>catch</code> or exception filter (<code>when</code>) without unwinding. In Pass 2 (unwind), it walks down from the throwing frame to the matching handler, executing every intervening <code>finally</code>/<code>fault</code> block before transferring control to the <code>catch</code>.</p>`
+      },
+
+      // Ch 12 - Async/Await and Tasks
+      {
+        id: 38, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "What is the difference between Task and ValueTask and when should you use each?",
+        a: `<p><code>Task&lt;T&gt;</code> is a reference type (heap allocation when not cached). It can be awaited multiple times, stored, and passed around freely.</p>
+        <p><code>ValueTask&lt;T&gt;</code> is a discriminated-union <code>struct</code> holding either a <code>T</code> result directly or a <code>Task&lt;T&gt;</code>/<code>IValueTaskSource&lt;T&gt;</code>. Use it on <strong>hot paths that frequently complete synchronously</strong> (e.g., cache hits, buffered reads) to avoid heap allocations. Never await a <code>ValueTask</code> twice, don't call <code>.Result</code> before completion, and don't await it concurrently.</p>`
+      },
+      {
+        id: 39, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "What is the purpose of ConfigureAwait(false), and when should you use it?",
+        a: `<p><code>ConfigureAwait(false)</code> tells the awaiter <strong>not to capture/resume on the current <code>SynchronizationContext</code></strong> (or <code>TaskScheduler</code>), running the continuation on a ThreadPool thread instead.</p>
+        <p><strong>When to use:</strong> Always in general-purpose <strong>class libraries</strong> (prevents UI/legacy deadlocks and skips context-switch overhead). In <strong>ASP.NET Core</strong>, there is no <code>SynchronizationContext</code>, so it's generally unnecessary in app code (unless a library might run elsewhere).</p>`
+      },
+      {
+        id: 40, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "Explain the state machine the compiler generates for an async method. What does it allocate?",
+        a: `<p>The compiler transforms an <code>async</code> method into a <code>struct</code> implementing <code>IAsyncStateMachine</code> containing a <code>state</code> integer, the method builder (<code>AsyncTaskMethodBuilder</code>), hoisted local variables, and the current awaiter.</p>
+        <p><strong>Allocations:</strong> If the method completes synchronously, zero state-machine heap allocation occurs. On the first incomplete <code>await</code>, the struct is <strong>boxed onto the heap</strong> (in Release mode; class in Debug) and a continuation delegate is allocated to resume <code>MoveNext()</code> when the awaited task completes.</p>`
+      },
+      {
+        id: 41, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "What is SynchronizationContext and how does it affect await resumption?",
+        a: `<p><code>SynchronizationContext</code> is an abstraction representing a specific execution environment/thread affinity (e.g., WPF/WinForms UI thread, legacy ASP.NET). By default, <code>await</code> captures <code>SynchronizationContext.Current</code> and posts the continuation back to it so code after <code>await</code> can safely update UI controls. ASP.NET Core removed it for better scalability and throughput.</p>`
+      },
+      {
+        id: 42, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "What is the difference between async void and async Task, and why is async void dangerous?",
+        a: `<p><code>async Task</code> returns a handle callers can <code>await</code>, observe completion, and catch exceptions from. <code>async void</code> is fire-and-forget: callers cannot await it, and any unhandled exception is posted directly to the active <code>SynchronizationContext</code> or ThreadPool, usually <strong>crashing the entire process</strong>. Use <code>async void</code> <em>only</em> for UI event handlers.</p>`
+      },
+      {
+        id: 43, bucket: 1, ch: "Ch 12 — Async/Await and Tasks",
+        q: "Why does a deadlock occur when you call .Result or .Wait() on a Task in a context with a SynchronizationContext?",
+        a: `<p>Calling <code>.Result</code> / <code>.Wait()</code> blocks the single thread owning the <code>SynchronizationContext</code> (e.g., UI thread). Inside the async method, the inner <code>await</code> tries to post its continuation back onto that <em>same blocked thread</em>. Neither can proceed — classic deadlock. Fix by using <code>async/await</code> all the way down, or <code>ConfigureAwait(false)</code> inside the library method.</p>`
+      },
+
+      // Ch 13 - Threading and Synchronization
+      {
+        id: 44, bucket: 1, ch: "Ch 13 — Threading and Synchronization",
+        q: "What is lock and what does it compile to?",
+        a: `<p><code>lock (obj) { ... }</code> is syntactic sugar for mutual exclusion using <code>Monitor.Enter</code> / <code>Monitor.Exit</code> wrapped in a <code>try/finally</code> block (tracking <code>lockTaken</code> to be safe against asynchronous exceptions like thread abort).</p>
+        <p>You cannot use <code>await</code> inside a <code>lock</code> because the continuation may resume on a different thread and fail to release the monitor (use <code>SemaphoreSlim(1,1)</code> for async locking).</p>`
+      },
+      {
+        id: 45, bucket: 1, ch: "Ch 13 — Threading and Synchronization",
+        q: "What is the new Lock object in C# 13 and how does it improve over locking on an arbitrary object?",
+        a: `<p><code>System.Threading.Lock</code> (.NET 9 / C# 13) is a dedicated lock type. When used in a <code>lock</code> statement, the compiler emits <code>using (myLock.EnterScope())</code> instead of <code>Monitor.Enter</code>.</p>
+        <p><strong>Benefits:</strong> Cleaner semantics (you can't accidentally lock on a <code>string</code>, <code>this</code>, or <code>Type</code>), zero sync-block header overhead on arbitrary objects, and slightly faster, more maintainable synchronization.</p>`
+      },
+      {
+        id: 46, bucket: 1, ch: "Ch 13 — Threading and Synchronization",
+        q: "What is Channel<T> in .NET, and what scenarios does it solve compared to BlockingCollection<T>?",
+        a: `<p><code>System.Threading.Channels.Channel&lt;T&gt;</code> is a modern, <strong>async-first</strong> producer/consumer queue. Unlike <code>BlockingCollection&lt;T&gt;</code> (which blocks OS threads while waiting), <code>Channel&lt;T&gt;</code> exposes <code>WaitToReadAsync</code> / <code>ReadAllAsync</code> / <code>WriteAsync</code> without wasting ThreadPool threads.</p>
+        <p>Supports bounded backpressure (<code>BoundedChannelFullMode</code>) and single-reader/single-writer optimizations for near-lock-free throughput.</p>`
+      },
+      {
+        id: 47, bucket: 1, ch: "Ch 13 — Threading and Synchronization",
+        q: "What happens when ThreadPool threads are starved (sync-over-async / blocking IO)? How do you diagnose it?",
+        a: `<p>All ThreadPool threads get blocked waiting on <code>.Result</code>, <code>.Wait()</code>, or synchronous I/O. New requests queue up, latency spikes dramatically, and the pool only injects ~1–2 new threads per second (hill-climbing algorithm).</p>
+        <p><strong>Diagnosis:</strong> Monitor <code>dotnet-counters</code> (<code>threadpool-queue-length</code> climbing, high <code>threadpool-thread-count</code>, low CPU), capture a dump with <code>dotnet-dump</code>, and inspect stack traces for sync-over-async calls.</p>`
+      },
+
+      // Ch 14 - Memory Management and GC
+      {
+        id: 48, bucket: 1, ch: "Ch 14 — Memory Management and GC",
+        q: "Explain GC generations 0, 1, 2 and how objects are promoted.",
+        a: `<p>The .NET GC uses the <strong>generational hypothesis</strong> (most objects die young):</p>
+        <ul>
+          <li><strong>Gen 0:</strong> Newly allocated small objects. Collected frequently and very quickly.</li>
+          <li><strong>Gen 1:</strong> Buffer generation holding objects that survived one Gen 0 collection.</li>
+          <li><strong>Gen 2:</strong> Long-lived objects (caches, statics, singletons). Full GC collects Gen 0, 1, and 2 — the most expensive pause.</li>
+        </ul>
+        <p>Objects surviving a collection are promoted to the next generation (Gen 0 &rarr; Gen 1 &rarr; Gen 2).</p>`
+      },
+      {
+        id: 49, bucket: 1, ch: "Ch 14 — Memory Management and GC",
+        q: "What is the Large Object Heap (LOH) and why does it matter for performance?",
+        a: `<p>Objects <strong>&ge; 85,000 bytes</strong> (mainly large arrays/strings) are allocated directly on the LOH to avoid expensive memory copying during compaction.</p>
+        <p><strong>Why it matters:</strong> LOH objects are treated as <strong>Gen 2</strong> (only collected during full GCs), and the LOH is <strong>not compacted by default</strong> — leading to memory fragmentation and OutOfMemory risks. Use <code>ArrayPool&lt;T&gt;</code> for large transient buffers.</p>`
+      },
+      {
+        id: 50, bucket: 1, ch: "Ch 14 — Memory Management and GC",
+        q: "What is the difference between workstation GC and server GC?",
+        a: `<p><strong>Workstation GC:</strong> Optimized for UI/client responsiveness. Uses a single managed heap and runs collections on the allocating thread (low memory footprint, shorter pauses).</p>
+        <p><strong>Server GC:</strong> Default for ASP.NET Core. Creates <strong>one heap and dedicated GC thread per logical CPU core</strong>, collecting heaps in parallel for maximum throughput (uses more memory, ideal for high-concurrency servers).</p>`
+      },
+      {
+        id: 51, bucket: 1, ch: "Ch 14 — Memory Management and GC",
+        q: "What is the dispose pattern, and why does it include Dispose(bool disposing)?",
+        a: `<p>The standard pattern cleanly releases both managed (<code>IDisposable</code>) and unmanaged resources (file handles, native pointers):</p>
+        <ul>
+          <li>When called from <code>Dispose()</code>, <code>disposing = true</code>: release both managed and unmanaged resources, then call <code>GC.SuppressFinalize(this)</code>.</li>
+          <li>When called from the finalizer (<code>~MyClass()</code>), <code>disposing = false</code>: release <strong>only unmanaged</strong> resources, because managed references may already be finalized.</li>
+        </ul>`
+      },
+      {
+        id: 52, bucket: 1, ch: "Ch 14 — Memory Management and GC",
+        q: "How do you diagnose a memory leak in a .NET application? What tools would you use?",
+        a: `<p>In managed code, leaks are usually <strong>unintentional roots</strong> (static collections, unsubscribed event handlers, captured closures, undisposed timers/streams).</p>
+        <p><strong>Tools &amp; workflow:</strong> Watch memory trend with <code>dotnet-counters</code>. Capture two heap dumps over time using <code>dotnet-gcdump</code> or <code>dotnet-dump</code>. Compare snapshots in <strong>Visual Studio Diagnostics</strong>, <strong>dotMemory</strong>, or <strong>PerfView</strong> to find growing object types and trace their <strong>GC root paths</strong>.</p>`
+      },
+
+      // Ch 15 - Reflection and Dynamic
+      {
+        id: 53, bucket: 1, ch: "Ch 15 — Reflection and Dynamic",
+        q: "What is the performance cost of reflection — how can you cache reflection results?",
+        a: `<p>Reflection performs metadata lookups, security/visibility checks, parameter validation, and boxing of arguments/return values — orders of magnitude slower than direct calls.</p>
+        <p><strong>Optimization:</strong> Cache <code>MethodInfo</code> / <code>PropertyInfo</code> in a dictionary, or better yet, compile a strongly-typed delegate once via <code>Delegate.CreateDelegate</code> or compiled <code>Expression</code> trees so subsequent calls run near native speed.</p>`
+      },
+      {
+        id: 54, bucket: 1, ch: "Ch 15 — Reflection and Dynamic",
+        q: "How do source generators compare to reflection for solving the same problems?",
+        a: `<p><strong>Source generators</strong> (Roslyn) run at <strong>compile time</strong> and emit plain C# code. They provide zero runtime overhead, full compile-time type safety, IntelliSense, and <strong>Native AOT / trimming compatibility</strong> (e.g., <code>System.Text.Json</code>, <code>Mapperly</code>, <code>LoggerMessage</code>). Reflection runs at runtime, hurts startup, and is fragile with AOT trimming.</p>`
+      },
+
+      // Ch 16 - Span, Memory, Pipelines
+      {
+        id: 55, bucket: 1, ch: "Ch 16 — Span, Memory, Pipelines",
+        q: "What is Span<T> and what problem does it solve?",
+        a: `<p><code>Span&lt;T&gt;</code> is a stack-only <code>ref struct</code> representing a contiguous region of arbitrary memory (managed arrays, strings via <code>ReadOnlySpan&lt;char&gt;</code>, <code>stackalloc</code>, or unmanaged memory). It allows slicing, parsing, and mutating buffers with <strong>zero heap allocations and zero copying</strong>.</p>`
+      },
+      {
+        id: 56, bucket: 1, ch: "Ch 16 — Span, Memory, Pipelines",
+        q: "Why can Span<T> not be used as a field on a regular class — what is the workaround?",
+        a: `<p>Because <code>Span&lt;T&gt;</code> is a <code>ref struct</code> that can contain interior pointers to stack memory or GC-tracked arrays, placing it on the heap (inside a class) would violate GC safety and could cause dangling pointers.</p>
+        <p><strong>Workaround:</strong> Store <code>Memory&lt;T&gt;</code> / <code>ReadOnlyMemory&lt;T&gt;</code> as the class field (or pass across <code>await</code>), and access <code>.Span</code> synchronously inside methods.</p>`
+      },
+      {
+        id: 57, bucket: 1, ch: "Ch 16 — Span, Memory, Pipelines",
+        q: "What is ArrayPool<T> and when should you use it?",
+        a: `<p><code>ArrayPool&lt;T&gt;.Shared</code> rents and returns reusable arrays to avoid allocating (and GC-collecting) large temporary buffers, especially ones over 85 KB that would hit the LOH. Always return rented arrays in a <code>finally</code> block (and note the rented array may be <em>larger</em> than requested).</p>`
+      },
+
+      // Ch 17 - Serialization
+      {
+        id: 58, bucket: 1, ch: "Ch 17 — Serialization",
+        q: "What is the source-generator mode of System.Text.Json, and when should you use it?",
+        a: `<p>Using <code>[JsonSerializable(typeof(MyDto))]</code> on a partial <code>JsonSerializerContext</code>, <code>System.Text.Json</code> generates serialization/deserialization code at compile time — eliminating runtime reflection. Use it for <strong>faster startup</strong>, lower memory allocations, and full <strong>Native AOT / trimming</strong> support.</p>`
+      },
+      {
+        id: 59, bucket: 1, ch: "Ch 17 — Serialization",
+        q: "Why was BinaryFormatter deprecated, and what should you use instead?",
+        a: `<p><code>BinaryFormatter</code> is inherently <strong>insecure</strong> (deserializing untrusted payloads can execute arbitrary code — RCE vulnerabilities) and tightly couples data to .NET type internals. It was removed in .NET 9. Use <strong>System.Text.Json</strong>, <strong>MessagePack</strong>, <strong>Protobuf</strong>, or <strong>MemoryPack</strong> instead.</p>`
+      },
+
+      // Ch 18 - C# Version Features
+      {
+        id: 60, bucket: 1, ch: "Ch 18 — C# Version Features",
+        q: "What is the field keyword (C# 14) and what problem does it solve in property setters?",
+        a: `<p>The contextual <code>field</code> keyword lets you access the compiler-synthesized backing field directly inside a property getter/setter without manually declaring a separate private field (e.g., <code>private string _name;</code>).</p>
+        <pre class="code-block"><code>public string Name
+{
+    get;
+    set => field = value ?? throw new ArgumentNullException(nameof(value));
+}</code></pre>`
+      },
+      {
+        id: 61, bucket: 1, ch: "Ch 18 — C# Version Features",
+        q: "What is CallerArgumentExpression and how is it useful for guard clauses?",
+        a: `<p><code>[CallerArgumentExpression("param")]</code> instructs the compiler to automatically pass the source code expression used for an argument as a string. It powers clean guard helpers like <code>ArgumentNullException.ThrowIfNull(order)</code> so error messages include <code>order</code> without manually typing <code>nameof(order)</code>.</p>`
+      },
+
+      // Ch 19 - .NET Runtime, CLR, JIT, AOT
+      {
+        id: 62, bucket: 1, ch: "Ch 19 — .NET Runtime, CLR, JIT, AOT",
+        q: "What is tiered compilation in .NET, and how does it improve startup vs. steady-state performance?",
+        a: `<p>Tiered compilation compiles methods in two stages: <strong>Tier 0</strong> (quick JIT, minimal optimizations) gives fast startup. Once a method is called frequently (hot path), the runtime promotes it to <strong>Tier 1</strong> (full optimizations, inlining, PGO) on a background thread for maximum steady-state throughput.</p>`
+      },
+      {
+        id: 63, bucket: 1, ch: "Ch 19 — .NET Runtime, CLR, JIT, AOT",
+        q: "What is Native AOT and what are the trade-offs of using it?",
+        a: `<p>Native AOT compiles .NET IL ahead-of-time into a standalone platform-specific native executable (no JIT at runtime).</p>
+        <p><strong>Pros:</strong> Tiny memory footprint, near-instant startup (great for CLIs, serverless/Lambda, containers). <strong>Trade-offs:</strong> No dynamic loading/runtime codegen, limited reflection (requires trimming annotations/source generators), longer build times, and larger platform-specific binaries.</p>`
+      },
+      {
+        id: 64, bucket: 1, ch: "Ch 19 — .NET Runtime, CLR, JIT, AOT",
+        q: "What is PGO (profile-guided optimization) and dynamic PGO in .NET?",
+        a: `<p><strong>Dynamic PGO</strong> (enabled by default in .NET 8+) instruments Tier 0 code to collect real runtime data (branch probabilities, actual concrete types behind interfaces/virtual calls). When Tier 1 recompiles the method, it uses that profile to devirtualize calls, inline hot methods, and optimize branch layout.</p>`
+      },
+
+      // Ch 20 - Performance and Benchmarking
+      {
+        id: 65, bucket: 1, ch: "Ch 20 — Performance and Benchmarking",
+        q: "Why should you not use Stopwatch and a for loop as a substitute for BenchmarkDotNet?",
+        a: `<p>Naive <code>Stopwatch</code> loops suffer from JIT warmup bias, dead-code elimination, lack of statistical rigor, GC interference, Debug vs Release differences, and timer resolution limits. <strong>BenchmarkDotNet</strong> handles isolated processes, warmup/pilot iterations, statistical outlier detection, and hardware/memory diagnostics automatically.</p>`
+      },
+      {
+        id: 66, bucket: 1, ch: "Ch 20 — Performance and Benchmarking",
+        q: "What does Memory Diagnoser measure, and how do you interpret Gen0 / Gen1 / Gen2 counts?",
+        a: `<p><code>[MemoryDiagnoser]</code> reports <strong>Allocated</strong> bytes per operation and GC collection counts (<code>Gen0</code>, <code>Gen1</code>, <code>Gen2</code>) scaled <strong>per 1,000 operations</strong>. A Gen0 value of <code>1.0</code> means roughly 1 Gen0 collection per 1,000 calls. Aim for <code>0 B</code> allocated on hot paths.</p>`
+      },
+
+      // Ch 21 - BCL and IO
+      {
+        id: 67, bucket: 1, ch: "Ch 21 — BCL and IO",
+        q: "What is the difference between Stream, MemoryStream, and FileStream?",
+        a: `<p><code>Stream</code> is the abstract base class for reading/writing sequences of bytes. <code>MemoryStream</code> backs the stream with an in-memory <code>byte[]</code> buffer (fast, limited by RAM). <code>FileStream</code> reads/writes directly to OS files with buffering and async I/O support.</p>`
+      },
+      {
+        id: 68, bucket: 1, ch: "Ch 21 — BCL and IO",
+        q: "What is RandomAccess (introduced in .NET 6), and what scenario does it improve?",
+        a: `<p><code>RandomAccess</code> provides thread-safe, offset-based file reads/writes using a <code>SafeFileHandle</code> and <code>Span&lt;byte&gt;</code> — without maintaining a shared mutable stream position or locking. Ideal for concurrent high-throughput file access (e.g., databases, storage engines).</p>`
+      },
+
+      // Ch 22 - NuGet
+      {
+        id: 69, bucket: 1, ch: "Ch 22 — NuGet",
+        q: "What is Central Package Management and Directory.Packages.props?",
+        a: `<p>Central Package Management (CPM) defines all NuGet package versions in a single root <code>Directory.Packages.props</code> file (using <code>&lt;PackageVersion Include="..." Version="..." /&gt;</code>). Individual <code>.csproj</code> files reference packages without a <code>Version</code> attribute, eliminating version drift across large solutions.</p>`
+      },
+
+      // Ch 23 - MSBuild and csproj
+      {
+        id: 70, bucket: 1, ch: "Ch 23 — MSBuild and csproj",
+        q: "What is Directory.Build.props / Directory.Build.targets, and what is it for?",
+        a: `<p>MSBuild automatically imports the nearest <code>Directory.Build.props</code> (at the <em>start</em> of evaluation, good for shared properties like <code>TargetFramework</code>, <code>Nullable</code>, analyzers) and <code>Directory.Build.targets</code> (at the <em>end</em>, good for overriding targets/settings) for every project in that folder tree.</p>`
+      },
+      {
+        id: 71, bucket: 1, ch: "Ch 23 — MSBuild and csproj",
+        q: "What is multi-targeting, and when would you use it?",
+        a: `<p>Setting <code>&lt;TargetFrameworks&gt;net8.0;net9.0&lt;/TargetFrameworks&gt;</code> builds a project for multiple TFMs from a single codebase (using <code>#if NET8_0_OR_GREATER</code> when needed). Used primarily by <strong>NuGet library authors</strong> to support older and newer consumers while leveraging new runtime APIs.</p>`
+      },
+
+      // Ch 24 - .NET CLI
+      {
+        id: 72, bucket: 1, ch: "Ch 24 — .NET CLI",
+        q: "What is the difference between dotnet build and dotnet publish?",
+        a: `<p><code>dotnet build</code> compiles source code into binaries in <code>bin/</code> for local development/testing. <code>dotnet publish</code> compiles <em>and</em> bundles the app with all required dependencies, runtime assets, static files, and configs into a deployment-ready output folder.</p>`
+      },
+      {
+        id: 73, bucket: 1, ch: "Ch 24 — .NET CLI",
+        q: "What is global.json, and what problem does it solve in multi-version environments?",
+        a: `<p><code>global.json</code> pins the exact <strong>.NET SDK version</strong> (and roll-forward policy) used by CLI commands and IDEs in a repository. It ensures every developer and CI/CD pipeline builds with the same SDK version.</p>`
+      },
+
+      // Wrap-up Async/Threading
+      {
+        id: 74, bucket: 1, ch: "Wrap-up — Async / Threading",
+        q: "What is TaskCompletionSource<T>, and what is a common use case for it?",
+        a: `<p><code>TaskCompletionSource&lt;T&gt;</code> creates a manually controlled <code>Task&lt;T&gt;</code> whose outcome you complete via <code>SetResult</code>, <code>SetException</code>, or <code>SetCanceled</code>. Common use cases: bridging callback/event-based APIs into <code>async/await</code>, or writing async unit tests. Always pass <code>TaskCreationOptions.RunContinuationsAsynchronously</code> to avoid hijacking the setter thread.</p>`
+      },
+      {
+        id: 75, bucket: 1, ch: "Wrap-up — Async / Threading",
+        q: "What is the difference between Task.WhenAll vs. Task.WhenAny?",
+        a: `<p><code>Task.WhenAll</code> completes when <strong>all</strong> supplied tasks finish (and surfaces all exceptions on the returned task). <code>Task.WhenAny</code> completes as soon as the <strong>first</strong> task finishes and returns that winning task — <strong>it does NOT cancel the remaining losing tasks</strong>, and any later fault in a loser becomes an unobserved task exception unless handled or canceled via a shared <code>CancellationToken</code>.</p>`
+      },
+
+      // ---------------- BUCKET 2: ASP.NET CORE AND EF CORE (Q76–Q145) ----------------
+      // Ch 25 - Types of Web Projects
+      {
+        id: 76, bucket: 2, ch: "Ch 25 — Types of Web Projects",
+        q: "What are the main ASP.NET Core web project types?",
+        a: `<ul>
+          <li><strong>Web API (Controllers or Minimal APIs):</strong> REST/JSON HTTP services.</li>
+          <li><strong>MVC:</strong> Server-rendered web apps using Controllers + Razor Views.</li>
+          <li><strong>Razor Pages:</strong> Page-focused server-rendered UI with code-behind models.</li>
+          <li><strong>Blazor (Server / WebAssembly / Auto):</strong> Interactive component-based UI in C#.</li>
+          <li><strong>gRPC:</strong> High-performance contract-first RPC services using Protobuf.</li>
+        </ul>`
+      },
+      {
+        id: 77, bucket: 2, ch: "Ch 25 — Types of Web Projects",
+        q: "When would you choose Minimal APIs over a controller-based API project?",
+        a: `<p>Choose <strong>Minimal APIs</strong> for microservices, serverless functions, Native AOT targets, and clean feature-sliced APIs with lower ceremony and slightly faster throughput. Choose <strong>Controllers</strong> if your team prefers classic MVC conventions, rich attribute/filter ecosystems, or already has a large controller-based codebase.</p>`
+      },
+
+      // Ch 26 - Application Host
+      {
+        id: 78, bucket: 2, ch: "Ch 26 — Application Host",
+        q: "What is WebApplicationBuilder, and how does it simplify host and app configuration?",
+        a: `<p>Introduced in .NET 6, <code>WebApplicationBuilder</code> unifies the old <code>Host</code> + <code>Startup</code> boilerplate into a single streamlined entry point exposing <code>Services</code> (DI), <code>Configuration</code>, <code>Logging</code>, <code>Environment</code>, and <code>WebHost</code> directly before calling <code>builder.Build()</code>.</p>`
+      },
+      {
+        id: 79, bucket: 2, ch: "Ch 26 — Application Host",
+        q: "What is IHostedService, and what is a typical use case?",
+        a: `<p><code>IHostedService</code> defines <code>StartAsync(CancellationToken)</code> and <code>StopAsync(CancellationToken)</code> for background tasks tied to the ASP.NET Core host lifetime. Typical use cases: warming caches on startup, consuming message queues (RabbitMQ/Kafka), running scheduled jobs, or periodic cleanup workers.</p>`
+      },
+      {
+        id: 80, bucket: 2, ch: "Ch 26 — Application Host",
+        q: "What mechanisms does IHost.StopAsync use to signal graceful shutdown?",
+        a: `<p>When SIGTERM/Ctrl+C arrives, the host triggers <code>IHostApplicationLifetime.ApplicationStopping</code>, stops accepting new requests, cancels the <code>CancellationToken</code> passed to <code>StopAsync</code> after <code>HostOptions.ShutdownTimeout</code> (default 30s), calls <code>StopAsync</code> on hosted services in reverse order, and then fires <code>ApplicationStopped</code>.</p>`
+      },
+
+      // Ch 27 - Controllers
+      {
+        id: 81, bucket: 2, ch: "Ch 27 — Controllers",
+        q: "What is model binding, and how does it work in ASP.NET Core controllers?",
+        a: `<p>Model binding maps incoming HTTP data (route values, query string, headers, form fields, JSON body) into C# action parameters and complex DTOs using value providers, binders, and input formatters, then populates <code>ModelState</code> with validation results.</p>`
+      },
+      {
+        id: 82, bucket: 2, ch: "Ch 27 — Controllers",
+        q: "Explain the difference between [FromBody], [FromQuery], [FromRoute], and [FromForm].",
+        a: `<ul>
+          <li><code>[FromBody]</code>: Deserializes the HTTP request body (usually JSON; max one per action).</li>
+          <li><code>[FromQuery]</code>: Binds from URL query string parameters (<code>?page=1&amp;size=20</code>).</li>
+          <li><code>[FromRoute]</code>: Binds from URL path route template tokens (<code>/orders/{id}</code>).</li>
+          <li><code>[FromForm]</code>: Binds from <code>multipart/form-data</code> or <code>application/x-www-form-urlencoded</code> (e.g., file uploads).</li>
+        </ul>`
+      },
+      {
+        id: 83, bucket: 2, ch: "Ch 27 — Controllers",
+        q: "What is the purpose of IActionResult, and why use it over a concrete return type?",
+        a: `<p><code>IActionResult</code> lets an action return <strong>multiple HTTP status/response shapes</strong> (e.g., <code>200 Ok</code>, <code>404 NotFound</code>, <code>400 BadRequest</code>). <code>ActionResult&lt;T&gt;</code> is even better because it preserves both flexibility <em>and</em> OpenAPI/Swagger return-type metadata.</p>`
+      },
+      {
+        id: 84, bucket: 2, ch: "Ch 27 — Controllers",
+        q: "Explain the lifecycle of a controller in ASP.NET Core — when is it created and disposed?",
+        a: `<p>By default, controllers are instantiated <strong>once per HTTP request</strong> by <code>DefaultControllerActivator</code> (Transient-like via DI) after routing matches an endpoint, executed, and then disposed immediately at the end of the request scope when the request finishes.</p>`
+      },
+      {
+        id: 85, bucket: 2, ch: "Ch 27 — Controllers",
+        q: "How can you handle exceptions globally for all controllers?",
+        a: `<p>Prefer global middleware (<code>UseExceptionHandler</code> + .NET 8 <code>IExceptionHandler</code>) because it catches exceptions from <em>all</em> layers including other middleware and Minimal APIs. For MVC-only concerns, you can register a global <code>IExceptionFilter</code>.</p>`
+      },
+
+      // Ch 28 - Minimal APIs
+      {
+        id: 86, bucket: 2, ch: "Ch 28 — Minimal APIs",
+        q: "How does a Minimal API differ from a traditional controller-based API?",
+        a: `<p>Minimal APIs map routes directly to delegates (<code>app.MapGet("/users/{id}", ...)</code>) without inheriting <code>ControllerBase</code> or running full MVC filter/model-binder pipelines. They have lower boilerplate, faster routing/startup, and native AOT support.</p>`
+      },
+      {
+        id: 87, bucket: 2, ch: "Ch 28 — Minimal APIs",
+        q: "How do you secure Minimal API endpoints using authentication and authorization?",
+        a: `<p>Chain <code>.RequireAuthorization()</code> (or pass a policy name: <code>.RequireAuthorization("AdminOnly")</code>) onto individual endpoints or a <code>RouteGroupBuilder</code>, and opt out specific routes with <code>.AllowAnonymous()</code>.</p>`
+      },
+      {
+        id: 88, bucket: 2, ch: "Ch 28 — Minimal APIs",
+        q: "How do you implement versioning with Minimal APIs?",
+        a: `<p>Use the <code>Asp.Versioning.Http</code> package: define an <code>ApiVersionSet</code> with <code>app.NewApiVersionSet()</code>, attach it to a route group with <code>.WithApiVersionSet(set)</code>, and mark endpoints with <code>.MapToApiVersion(1)</code> / <code>.MapToApiVersion(2)</code>.</p>`
+      },
+      {
+        id: 89, bucket: 2, ch: "Ch 28 — Minimal APIs",
+        q: "What filters are supported by Minimal APIs?",
+        a: `<p>Minimal APIs support <strong>Endpoint Filters</strong> (<code>IEndpointFilter</code>) added via <code>.AddEndpointFilter&lt;T&gt;()</code> or lambdas. They run around the route handler (great for validation, logging, caching, or response wrapping) and can be applied per endpoint or per route group.</p>`
+      },
+      {
+        id: 90, bucket: 2, ch: "Ch 28 — Minimal APIs",
+        q: "What are the trade-offs of using Minimal APIs in a large enterprise application?",
+        a: `<p><strong>Pros:</strong> Fast, lightweight, fits Vertical Slice Architecture cleanly. <strong>Cons:</strong> Putting everything in <code>Program.cs</code> quickly becomes unmaintainable unless you organize endpoints into modular static/extension methods or <code>ICarterModule</code>-style feature classes. Some legacy MVC conventions/filters aren't built in.</p>`
+      },
+
+      // Ch 29 - Middlewares
+      {
+        id: 91, bucket: 2, ch: "Ch 29 — Middlewares",
+        q: "What is the order of middleware execution and why does it matter?",
+        a: `<p>Middleware executes in a <strong>Russian-doll pipeline</strong>: requests flow top-to-bottom in registration order, and responses unwind bottom-to-top. Order is critical — e.g., <code>UseExceptionHandler</code> must be first, <code>UseRouting</code> before <code>UseCors</code> / <code>UseAuthentication</code> / <code>UseAuthorization</code>, and all before <code>MapControllers</code>/<code>MapGet</code>.</p>`
+      },
+      {
+        id: 92, bucket: 2, ch: "Ch 29 — Middlewares",
+        q: "Name all the ways to create middleware in ASP.NET Core.",
+        a: `<ul>
+          <li>Inline delegates: <code>app.Use(...)</code>, terminal <code>app.Run(...)</code>, branching <code>app.Map(...)</code> / <code>app.MapWhen(...)</code>.</li>
+          <li><strong>Convention-based class</strong> (constructor accepts <code>RequestDelegate</code>, has <code>Invoke</code>/<code>InvokeAsync</code>).</li>
+          <li><strong>Factory-based class</strong> implementing <code>IMiddleware</code> (registered in DI).</li>
+        </ul>`
+      },
+      {
+        id: 93, bucket: 2, ch: "Ch 29 — Middlewares",
+        q: "What is the difference between convention-based and factory-based middleware?",
+        a: `<p><strong>Convention-based</strong> middleware is constructed <em>once</em> (Singleton lifetime); scoped services must be injected into <code>InvokeAsync(HttpContext, IMyScoped)</code>.</p>
+        <p><strong>Factory-based</strong> (<code>IMiddleware</code>) is resolved from DI <em>per request</em>, giving strong typing, compile-time checks, and direct constructor injection of scoped services.</p>`
+      },
+      {
+        id: 94, bucket: 2, ch: "Ch 29 — Middlewares",
+        q: "How do you handle exceptions globally using middleware?",
+        a: `<p>Register <code>app.UseExceptionHandler()</code> at the very top of the pipeline, paired with <code>builder.Services.AddExceptionHandler&lt;GlobalExceptionHandler&gt;()</code> (implementing <code>IExceptionHandler</code>) and <code>AddProblemDetails()</code> to return standardized RFC 9457 JSON errors.</p>`
+      },
+
+      // Ch 30 - Filters
+      {
+        id: 95, bucket: 2, ch: "Ch 30 — Filters",
+        q: "Name the main types of filters available in ASP.NET Core.",
+        a: `<p>In execution order: <strong>1. Authorization filters</strong>, <strong>2. Resource filters</strong> (before/after model binding), <strong>3. Action filters</strong> (before/after action), <strong>4. Endpoint filters</strong> (Minimal APIs), <strong>5. Exception filters</strong>, and <strong>6. Result filters</strong> (before/after formatting the response).</p>`
+      },
+      {
+        id: 96, bucket: 2, ch: "Ch 30 — Filters",
+        q: "How can you control the order in which filters are executed?",
+        a: `<p>Implement <code>IOrderedFilter</code> (lower <code>Order</code> runs earlier on the way in, later on the way out). When two filters have the same <code>Order</code>, scope precedence applies: <strong>Global &rarr; Controller &rarr; Action</strong>.</p>`
+      },
+      {
+        id: 97, bucket: 2, ch: "Ch 30 — Filters",
+        q: "What is the difference between resource filters and action filters?",
+        a: `<p><strong>Resource filters</strong> wrap the pipeline <em>before model binding</em> (good for short-circuiting cached responses or disabling model binding for large uploads). <strong>Action filters</strong> run <em>after model binding</em> right around the controller action (good for validating DTOs or inspecting action arguments).</p>`
+      },
+      {
+        id: 98, bucket: 2, ch: "Ch 30 — Filters",
+        q: "What are filter scopes (global / controller / action), and how is precedence resolved?",
+        a: `<p>Filters can be registered <strong>globally</strong> (in <code>MvcOptions.Filters</code>), on a <strong>controller class</strong>, or on an <strong>action method</strong>. On execution in, Global runs outermost, then Controller, then Action (unless overridden by <code>IOrderedFilter.Order</code>).</p>`
+      },
+
+      // Ch 31 - REST Fundamentals
+      {
+        id: 99, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "What is the Richardson Maturity Model, and what are its levels?",
+        a: `<ul>
+          <li><strong>Level 0 (Swamp of POX):</strong> Single URI/verb tunneling RPC calls.</li>
+          <li><strong>Level 1 (Resources):</strong> Distinct URIs per resource (<code>/orders/1</code>).</li>
+          <li><strong>Level 2 (HTTP Verbs):</strong> Proper use of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code> and status codes.</li>
+          <li><strong>Level 3 (Hypermedia / HATEOAS):</strong> Responses include navigable action links.</li>
+        </ul>`
+      },
+      {
+        id: 100, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "List and briefly explain the six architectural constraints of REST.",
+        a: `<p><strong>1. Client-Server</strong> (separation of concerns), <strong>2. Stateless</strong> (each request carries all context), <strong>3. Cacheable</strong> (explicit cache headers), <strong>4. Uniform Interface</strong> (consistent resource URIs/representations), <strong>5. Layered System</strong> (proxies/gateways transparent to clients), and <strong>6. Code on Demand</strong> (optional, e.g., sending scripts).</p>`
+      },
+      {
+        id: 101, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "What is the difference between PUT and PATCH?",
+        a: `<p><code>PUT</code> performs a <strong>full replacement</strong> of the resource at the given URI (idempotent). <code>PATCH</code> applies a <strong>partial update</strong> containing only the fields to change (e.g., JSON Merge Patch or JSON Patch RFC 6902).</p>`
+      },
+      {
+        id: 102, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "Explain idempotency. Which HTTP methods are idempotent?",
+        a: `<p>An operation is <strong>idempotent</strong> if calling it multiple times with the same input yields the same server state as calling it once. Idempotent HTTP methods: <code>GET</code>, <code>HEAD</code>, <code>OPTIONS</code>, <code>PUT</code>, and <code>DELETE</code>. <code>POST</code> is <strong>not</strong> idempotent (unless protected by an Idempotency-Key header).</p>`
+      },
+      {
+        id: 103, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "Explain the difference between 401 Unauthorized and 403 Forbidden.",
+        a: `<p><strong>401 Unauthorized</strong> actually means <em>unauthenticated</em> — the client didn't provide valid credentials (missing/expired token). <strong>403 Forbidden</strong> means the client <em>is authenticated</em>, but lacks permission/role to perform the action.</p>`
+      },
+      {
+        id: 104, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "What is HATEOAS, and how does it relate to REST Level 3?",
+        a: `<p>Hypermedia As The Engine Of Application State means API responses include a <code>links</code> collection describing valid next actions (e.g., <code>cancel</code>, <code>approve</code>, <code>self</code>) with their hrefs and methods, decoupling clients from hardcoded URLs.</p>`
+      },
+      {
+        id: 105, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "What are common strategies for pagination in REST APIs?",
+        a: `<p><strong>Offset pagination</strong> (<code>?page=2&amp;pageSize=20</code>) is simple and allows jumping to pages, but slows down on huge tables and shifts when rows are inserted. <strong>Cursor/Keyset pagination</strong> (<code>?after=id_100&amp;limit=20</code>) uses indexed range seeks — O(log n), consistent under concurrent writes, ideal for infinite scroll and large datasets.</p>`
+      },
+      {
+        id: 106, bucket: 2, ch: "Ch 31 — REST Fundamentals",
+        q: "What is data shaping in REST APIs and why is it useful?",
+        a: `<p>Data shaping lets clients specify which fields to return (e.g., <code>?fields=id,name,price</code>), reducing payload size, network bandwidth, and serialization cost (similar to GraphQL field selection).</p>`
+      },
+
+      // Ch 32 - API Versioning
+      {
+        id: 107, bucket: 2, ch: "Ch 32 — API Versioning",
+        q: "Explain URL-based vs. query-string vs. header-based vs. content-negotiation versioning.",
+        a: `<ul>
+          <li><strong>URL path</strong> (<code>/api/v1/orders</code>): Most discoverable and cache-friendly, but changes resource URIs.</li>
+          <li><strong>Query string</strong> (<code>?api-version=1.0</code>): Keeps base URI stable, easy to test in browser.</li>
+          <li><strong>Header</strong> (<code>X-Api-Version: 1</code>): Clean URIs, harder to test directly in a browser.</li>
+          <li><strong>Content negotiation</strong> (<code>Accept: application/vnd.myapi.v1+json</code>): Purest REST style, highest complexity.</li>
+        </ul>`
+      },
+      {
+        id: 108, bucket: 2, ch: "Ch 32 — API Versioning",
+        q: "How do you mark an API version as deprecated?",
+        a: `<p>With <code>Asp.Versioning</code>, set <code>Deprecated = true</code> on <code>[ApiVersion("1.0", Deprecated = true)]</code> and enable <code>ReportApiVersions = true</code> so responses automatically emit the <code>api-deprecated-versions</code> header (and document a sunset date in OpenAPI).</p>`
+      },
+      {
+        id: 109, bucket: 2, ch: "Ch 32 — API Versioning",
+        q: "How do you ensure backward compatibility when introducing a new API version?",
+        a: `<p>Prefer <strong>additive, non-breaking changes</strong> (new optional fields/endpoints). Avoid renaming/removing fields or changing types. Maintain the old version alongside the new one with contract tests, track client usage via telemetry, and follow a clear deprecation/sunset window.</p>`
+      },
+
+      // Ch 33 - Validation
+      {
+        id: 110, bucket: 2, ch: "Ch 33 — Validation",
+        q: "What is FluentValidation, and why might you use it over DataAnnotations?",
+        a: `<p>FluentValidation separates validation rules from DTOs into strongly-typed validator classes (Single Responsibility), supports rich conditional rules (<code>When</code>/<code>Unless</code>), localization, DI, async rules, and clean unit testing without spinning up MVC.</p>`
+      },
+      {
+        id: 111, bucket: 2, ch: "Ch 33 — Validation",
+        q: "How does FluentValidation handle complex object graphs or child collections?",
+        a: `<p>Use <code>RuleFor(x =&gt; x.Address).SetValidator(new AddressValidator())</code> for nested objects and <code>RuleForEach(x =&gt; x.Items).SetValidator(new ItemValidator())</code> for collections.</p>`
+      },
+      {
+        id: 112, bucket: 2, ch: "Ch 33 — Validation",
+        q: "How do you perform asynchronous validation in FluentValidation?",
+        a: `<p>Use <code>MustAsync</code> (e.g., checking database uniqueness) and always call <code>validator.ValidateAsync(model, ct)</code> — never call synchronous <code>Validate()</code> when async rules exist or it will throw.</p>`
+      },
+      {
+        id: 113, bucket: 2, ch: "Ch 33 — Validation",
+        q: "How can you inject services (e.g., database access) into a FluentValidation validator?",
+        a: `<p>Register validators with DI (<code>AddValidatorsFromAssemblyContaining&lt;Program&gt;()</code>) and inject repositories/DbContext via the validator's constructor (default lifetime is Scoped).</p>`
+      },
+      {
+        id: 114, bucket: 2, ch: "Ch 33 — Validation",
+        q: "How do you return FluentValidation errors as Problem Details in APIs?",
+        a: `<p>Group <code>validationResult.Errors</code> by <code>PropertyName</code> into a dictionary and return <code>Results.ValidationProblem(result.ToDictionary())</code> in Minimal APIs (or <code>ValidationProblemDetails</code> in controllers), producing standard RFC 9457 JSON.</p>`
+      },
+
+      // Ch 34 - Mapping
+      {
+        id: 115, bucket: 2, ch: "Ch 34 — Mapping",
+        q: "What is AutoMapper, and what are common pitfalls in large solutions?",
+        a: `<p>AutoMapper uses runtime reflection/convention-based profiles to map objects. Pitfalls: silent runtime errors when properties are renamed (unless <code>AssertConfigurationIsValid</code> runs in tests), hidden DB query explosions with <code>ProjectTo</code>, harder debugging/stack traces, and startup overhead.</p>`
+      },
+      {
+        id: 116, bucket: 2, ch: "Ch 34 — Mapping",
+        q: "What is Mapperly, and how does it use source generators?",
+        a: `<p>Mapperly is a <strong>Roslyn source-generator</strong> mapper. You declare a <code>[Mapper] public partial class OrderMapper</code> with method signatures, and Mapperly generates plain, readable C# mapping code at <strong>compile time</strong>.</p>`
+      },
+      {
+        id: 117, bucket: 2, ch: "Ch 34 — Mapping",
+        q: "What are the trade-offs of Mapperly versus runtime mappers like AutoMapper?",
+        a: `<p>Mapperly offers <strong>zero runtime reflection</strong>, compile-time errors on unmapped properties, easy step-through debugging, and full Native AOT support. AutoMapper has a larger legacy ecosystem and richer dynamic features for runtime-configured mappings.</p>`
+      },
+      {
+        id: 118, bucket: 2, ch: "Ch 34 — Mapping",
+        q: "When might manual mapping be preferable to a mapping library?",
+        a: `<p>When domain logic is involved during mapping (factory methods/invariants), when you have only a handful of DTOs, or when you want 100% explicit, zero-dependency code (e.g., <code>public static OrderDto ToDto(this Order o) =&gt; new(...);</code>).</p>`
+      },
+
+      // Ch 35 - Configuration and Options Pattern
+      {
+        id: 119, bucket: 2, ch: "Ch 35 — Configuration and Options Pattern",
+        q: "What is the options pattern, and why is it preferred over direct configuration access?",
+        a: `<p>It binds configuration sections to strongly-typed classes via DI (<code>Configure&lt;MyOptions&gt;(config.GetSection("My"))</code>), enabling compile-time safety, ISP (services only see their own settings), validation at startup, and easy unit testing.</p>`
+      },
+      {
+        id: 120, bucket: 2, ch: "Ch 35 — Configuration and Options Pattern",
+        q: "Describe the difference between IOptions<T>, IOptionsSnapshot<T>, and IOptionsMonitor<T>.",
+        a: `<ul>
+          <li><code>IOptions&lt;T&gt;</code>: <strong>Singleton</strong>. Read once at startup; never reloads on config change.</li>
+          <li><code>IOptionsSnapshot&lt;T&gt;</code>: <strong>Scoped</strong>. Re-reads changed config once per HTTP request.</li>
+          <li><code>IOptionsMonitor&lt;T&gt;</code>: <strong>Singleton</strong>. Always reflects latest value via <code>CurrentValue</code> and supports <code>OnChange</code> callbacks (safe in singletons/background services).</li>
+        </ul>`
+      },
+      {
+        id: 121, bucket: 2, ch: "Ch 35 — Configuration and Options Pattern",
+        q: "How do you validate configuration bound to a class using DataAnnotations?",
+        a: `<pre class="code-block"><code>builder.Services.AddOptions&lt;JwtOptions&gt;()
+    .BindConfiguration("Jwt")
+    .ValidateDataAnnotations()
+    .ValidateOnStart(); // Fail fast at startup!</code></pre>`
+      },
+      {
+        id: 122, bucket: 2, ch: "Ch 35 — Configuration and Options Pattern",
+        q: "How do you secure sensitive configuration values such as API keys or connection strings?",
+        a: `<p>Never commit secrets to <code>appsettings.json</code>. Locally use <strong>.NET User Secrets</strong> (<code>dotnet user-secrets</code>). In production use <strong>environment variables</strong>, <strong>Azure Key Vault</strong>, <strong>AWS Secrets Manager</strong>, or <strong>HashiCorp Vault</strong> with Managed Identities.</p>`
+      },
+
+      // Ch 36 - Error Handling
+      {
+        id: 123, bucket: 2, ch: "Ch 36 — Error Handling",
+        q: "What is the UseExceptionHandler middleware, and how do you configure it?",
+        a: `<p><code>app.UseExceptionHandler()</code> catches unhandled exceptions downstream in the pipeline, clears the response, logs the error, and delegates response formatting to an error path, lambda, or registered <code>IExceptionHandler</code>.</p>`
+      },
+      {
+        id: 124, bucket: 2, ch: "Ch 36 — Error Handling",
+        q: "What's new in .NET 8 for global error handling (IExceptionHandler)?",
+        a: `<p><code>IExceptionHandler</code> lets you register one or more composable, DI-aware handler classes via <code>AddExceptionHandler&lt;T&gt;()</code>. Its <code>TryHandleAsync</code> returns <code>true</code> if it handled the exception or <code>false</code> to pass it to the next handler.</p>`
+      },
+      {
+        id: 125, bucket: 2, ch: "Ch 36 — Error Handling",
+        q: "How can you return Problem Details (RFC 9457) in ASP.NET Core APIs?",
+        a: `<p>Call <code>builder.Services.AddProblemDetails()</code> and use <code>UseExceptionHandler()</code> + <code>UseStatusCodePages()</code>. Responses automatically serialize <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, and <code>instance</code> fields as <code>application/problem+json</code>.</p>`
+      },
+      {
+        id: 126, bucket: 2, ch: "Ch 36 — Error Handling",
+        q: "How would you map custom exceptions to specific HTTP status codes globally?",
+        a: `<p>Inside your <code>IExceptionHandler.TryHandleAsync</code>, use a C# switch expression on the exception type (e.g., <code>NotFoundException =&gt; 404</code>, <code>ValidationException =&gt; 400</code>, <code>_ =&gt; 500</code>) and write a <code>ProblemDetails</code> payload via <code>IProblemDetailsService</code>.</p>`
+      },
+
+      // Ch 37 - Logging
+      {
+        id: 127, bucket: 2, ch: "Ch 37 — Logging",
+        q: "What is structured logging, and why should you use it?",
+        a: `<p>Structured logging captures log entries as <strong>key-value properties</strong> using message templates (<code>_log.LogInformation("Order {OrderId} placed", id)</code>) instead of interpolated strings. This lets log platforms (Seq, Elasticsearch, Datadog) index, filter, and aggregate logs cleanly by field.</p>`
+      },
+      {
+        id: 128, bucket: 2, ch: "Ch 37 — Logging",
+        q: "What are scopes in ASP.NET Core logging, and how do you use them?",
+        a: `<p><code>using (_log.BeginScope(new { CorrelationId = cid }))</code> attaches contextual metadata to <em>every</em> log message emitted within that scope (across async calls), making distributed request tracing effortless.</p>`
+      },
+      {
+        id: 129, bucket: 2, ch: "Ch 37 — Logging",
+        q: "How do you enable logging for EF Core database commands?",
+        a: `<p>Set <code>"Microsoft.EntityFrameworkCore.Database.Command": "Information"</code> in <code>appsettings.json</code> (or use <code>optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information)</code> and <code>.EnableSensitiveDataLogging()</code> in Development only).</p>`
+      },
+      {
+        id: 130, bucket: 2, ch: "Ch 37 — Logging",
+        q: "How do you implement log aggregation and monitoring for production environments?",
+        a: `<p>Output structured JSON logs to stdout (12-factor app) or via Serilog/OpenTelemetry sinks into a centralized platform (Seq, Grafana Loki, ELK Stack, Application Insights, Datadog), and attach alerts on error-rate spikes and latency.</p>`
+      },
+      {
+        id: 131, bucket: 2, ch: "Ch 37 — Logging",
+        q: "How would you control log size and log-file rotation in Serilog?",
+        a: `<p>With the File sink, configure <code>rollingInterval: RollingInterval.Day</code>, <code>rollOnFileSizeLimit: true</code>, <code>fileSizeLimitBytes</code> (e.g., 10 MB), and <code>retainedFileCountLimit</code> (e.g., 30 files) to prevent exhausting disk space.</p>`
+      },
+
+      // Ch 38 - Health Checks
+      {
+        id: 132, bucket: 2, ch: "Ch 38 — Health Checks",
+        q: "What's the difference between a liveness probe and a readiness probe?",
+        a: `<p><strong>Liveness</strong> checks if the process itself is alive and not deadlocked (if it fails, Kubernetes <strong>restarts</strong> the container). <strong>Readiness</strong> checks if the app can serve traffic (DB, Redis, dependencies healthy); if it fails, traffic is temporarily removed from the pod without restarting it.</p>`
+      },
+      {
+        id: 133, bucket: 2, ch: "Ch 38 — Health Checks",
+        q: "How do you implement a custom health check?",
+        a: `<p>Implement <code>IHealthCheck</code> with <code>CheckHealthAsync(HealthCheckContext, CancellationToken)</code> returning <code>HealthCheckResult.Healthy()</code>, <code>Degraded()</code>, or <code>Unhealthy()</code>, then register it with <code>builder.Services.AddHealthChecks().AddCheck&lt;MyCheck&gt;("my-check")</code>.</p>`
+      },
+
+      // Ch 39 - Dependency Injection
+      {
+        id: 134, bucket: 2, ch: "Ch 39 — Dependency Injection",
+        q: "What are the three most common DI lifetimes in ASP.NET Core?",
+        a: `<ul>
+          <li><strong>Transient:</strong> New instance created every time it is requested.</li>
+          <li><strong>Scoped:</strong> One instance per HTTP request (or explicit DI scope).</li>
+          <li><strong>Singleton:</strong> One single instance for the entire application lifetime.</li>
+        </ul>`
+      },
+      {
+        id: 135, bucket: 2, ch: "Ch 39 — Dependency Injection",
+        q: "What are the potential pitfalls when injecting scoped services into singleton services?",
+        a: `<p>This is a <strong>captive dependency</strong>. The scoped service (e.g., EF Core <code>DbContext</code>) lives forever inside the singleton, causing thread-safety corruption, stale data, and memory leaks. ASP.NET Core enables <code>ValidateScopes</code> in Development to catch this at startup.</p>`
+      },
+      {
+        id: 136, bucket: 2, ch: "Ch 39 — Dependency Injection",
+        q: "How do you resolve a scoped service within a background task or singleton class?",
+        a: `<p>Inject <code>IServiceScopeFactory</code>, create a new scope with <code>using var scope = _scopeFactory.CreateScope();</code> (or <code>CreateAsyncScope()</code>), resolve the scoped service from <code>scope.ServiceProvider</code>, and dispose the scope when the unit of work finishes.</p>`
+      },
+      {
+        id: 137, bucket: 2, ch: "Ch 39 — Dependency Injection",
+        q: "How do you handle circular dependencies in DI?",
+        a: `<p>A circular dependency (A &rarr; B &rarr; A) throws at runtime and is a <strong>design smell</strong>. Fix it by extracting the shared logic into a third service C, using domain events/MediatR to decouple, or (last resort) injecting <code>Lazy&lt;T&gt;</code> or <code>IServiceProvider</code>.</p>`
+      },
+      {
+        id: 138, bucket: 2, ch: "Ch 39 — Dependency Injection",
+        q: "How would you implement conditional dependency resolution (e.g., based on configuration)?",
+        a: `<p>Use <strong>Keyed Services (.NET 8+)</strong> (<code>AddKeyedSingleton&lt;IPayment, StripePayment&gt;("stripe")</code>), a factory lambda checking <code>IOptions&lt;T&gt;</code> during registration, or the Strategy pattern selecting an implementation from <code>IEnumerable&lt;T&gt;</code> at runtime.</p>`
+      },
+
+      // Ch 43 - Entity Framework Core
+      {
+        id: 139, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "What is the difference between DbContext and DbSet?",
+        a: `<p><code>DbContext</code> represents the database session and Unit of Work (manages connections, change tracking, transactions, and <code>SaveChangesAsync</code>). <code>DbSet&lt;T&gt;</code> represents a single queryable table/entity set inside that context.</p>`
+      },
+      {
+        id: 140, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "Explain the difference between eager loading, lazy loading, and explicit loading.",
+        a: `<ul>
+          <li><strong>Eager loading:</strong> <code>.Include(o =&gt; o.Items)</code> fetches related data in the same query (prevents N+1).</li>
+          <li><strong>Lazy loading:</strong> Loads navigation properties automatically on access (prone to N+1 query explosions; use sparingly).</li>
+          <li><strong>Explicit loading:</strong> Manually calls <code>context.Entry(o).Collection(x =&gt; x.Items).LoadAsync()</code> when conditionally needed.</li>
+        </ul>`
+      },
+      {
+        id: 141, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "When and why should you use .AsNoTracking() in your queries?",
+        a: `<p>For <strong>read-only queries</strong>. It skips snapshotting entities in the Change Tracker, significantly reducing CPU time and memory allocation while preventing accidental updates.</p>`
+      },
+      {
+        id: 142, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "What is query splitting (AsSplitQuery), and what performance problem does it solve?",
+        a: `<p>When eager-loading multiple collections (<code>.Include(a).Include(b)</code>), a single <code>JOIN</code> creates a <strong>Cartesian explosion</strong> duplicating parent rows massively. <code>.AsSplitQuery()</code> issues separate SQL queries per collection to eliminate duplication (trade-off: extra round-trips, non-atomic snapshot without a transaction).</p>`
+      },
+      {
+        id: 143, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "Explain context pooling and how it helps high-throughput applications.",
+        a: `<p><code>AddDbContextPool&lt;AppDbContext&gt;(...)</code> reuses pre-initialized <code>DbContext</code> instances across requests (resetting state instead of allocating/rebuilding internal services). Never store request-specific state on pooled contexts.</p>`
+      },
+      {
+        id: 144, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "How do you implement and resolve optimistic concurrency using RowVersion or concurrency tokens?",
+        a: `<p>Mark a <code>byte[] RowVersion</code> property with <code>[Timestamp]</code> (or <code>IsConcurrencyToken()</code>). EF appends <code>WHERE RowVersion = @original</code> to <code>UPDATE/DELETE</code>. If 0 rows are affected, it throws <code>DbUpdateConcurrencyException</code> — catch it, inspect <code>DatabaseValues</code> vs <code>CurrentValues</code>, and merge or retry.</p>`
+      },
+      {
+        id: 145, bucket: 2, ch: "Ch 43 — Entity Framework Core",
+        q: "How do you handle batch operations (update/delete) in EF Core without loading entities?",
+        a: `<p>Use EF Core 7+ <code>ExecuteUpdateAsync</code> and <code>ExecuteDeleteAsync</code> directly on <code>IQueryable</code>. They execute a single SQL <code>UPDATE</code> / <code>DELETE</code> immediately on the server without loading rows or engaging the Change Tracker.</p>`
+      },
+
+      // ---------------- BUCKET 3: CACHING, SCHEDULING, MESSAGING & SECURITY (Q146–Q185) ----------------
+      // Ch 40 - Authentication and Authorization
+      {
+        id: 146, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "What is the difference between authentication and authorization?",
+        a: `<p><strong>Authentication (AuthN)</strong> verifies <em>who you are</em> (identity, credentials, token). <strong>Authorization (AuthZ)</strong> verifies <em>what you are allowed to do</em> (roles, claims, policies).</p>`
+      },
+      {
+        id: 147, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "What's the difference between cookie authentication and JWT bearer authentication?",
+        a: `<p><strong>Cookies</strong> are browser-native, easily sent automatically, revocable server-side, and best for web apps (use <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> + CSRF protection). <strong>JWT Bearer</strong> tokens are stateless, sent in the <code>Authorization</code> header, ideal for SPAs, mobile apps, and microservices (harder to revoke before expiry).</p>`
+      },
+      {
+        id: 148, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "What are refresh tokens? Explain the authentication flow with JWT + refresh tokens.",
+        a: `<p>Access tokens (JWTs) are short-lived (e.g., 5–15 min). A <strong>refresh token</strong> is a long-lived opaque random string stored hashed in the database. When the JWT expires, the client calls <code>/refresh</code> with the refresh token; the server validates, <strong>rotates</strong> it (revokes old, issues new pair), and returns a fresh JWT.</p>`
+      },
+      {
+        id: 149, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "How do you implement policy-based / claim-based authorization?",
+        a: `<p>Define named policies in <code>builder.Services.AddAuthorization(o =&gt; o.AddPolicy("CanEdit", p =&gt; p.RequireClaim("perm", "edit")))</code>, then enforce them with <code>[Authorize(Policy = "CanEdit")]</code> or <code>.RequireAuthorization("CanEdit")</code>.</p>`
+      },
+      {
+        id: 150, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "What is a Requirement in the context of authorization policies?",
+        a: `<p>A Requirement is a data class implementing the marker interface <code>IAuthorizationRequirement</code> that holds parameters for a policy check (e.g., <code>MinimumAgeRequirement(int Age)</code>). It is evaluated by one or more <code>AuthorizationHandler&lt;T&gt;</code> classes.</p>`
+      },
+      {
+        id: 151, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "How do you create a custom authorization handler?",
+        a: `<p>Inherit from <code>AuthorizationHandler&lt;TRequirement&gt;</code> (or include a resource type for resource-based auth), implement <code>HandleRequirementAsync</code>, call <code>context.Succeed(requirement)</code> when allowed, and register the handler in DI.</p>`
+      },
+      {
+        id: 152, bucket: 3, ch: "Ch 40 — Authentication and Authorization",
+        q: "Describe a scenario where claims transformation is necessary and how to implement it.",
+        a: `<p>When an external IdP (e.g., Entra ID / Google) issues a JWT containing user ID/email, but your app stores fine-grained permissions in its own database. Implement <code>IClaimsTransformation.TransformAsync(ClaimsPrincipal)</code> to enrich (and cache) app-specific claims after authentication.</p>`
+      },
+
+      // Ch 41 - ASP.NET Core Identity
+      {
+        id: 153, bucket: 3, ch: "Ch 41 — ASP.NET Core Identity",
+        q: "How do you configure password requirements (length, complexity, etc.) in Identity?",
+        a: `<p>Configure <code>options.Password</code> inside <code>AddIdentity&lt;TUser, TRole&gt;(options =&gt; { options.Password.RequiredLength = 12; options.Password.RequireDigit = true; ... })</code>.</p>`
+      },
+      {
+        id: 154, bucket: 3, ch: "Ch 41 — ASP.NET Core Identity",
+        q: "How can you implement two-factor authentication (2FA) using Identity?",
+        a: `<p>Generate an authenticator key with <code>UserManager.ResetAuthenticatorKeyAsync</code>, display an <code>otpauth://</code> QR code, verify TOTP tokens via <code>VerifyTwoFactorTokenAsync</code>, enable with <code>SetTwoFactorEnabledAsync</code>, and issue recovery codes.</p>`
+      },
+      {
+        id: 155, bucket: 3, ch: "Ch 41 — ASP.NET Core Identity",
+        q: "How do you lock out a user after multiple failed login attempts?",
+        a: `<p>Configure <code>options.Lockout.MaxFailedAccessAttempts</code> and <code>DefaultLockoutTimeSpan</code>, then pass <code>lockoutOnFailure: true</code> to <code>SignInManager.PasswordSignInAsync</code> (or use <code>UserManager.AccessFailedAsync</code> in custom API flows).</p>`
+      },
+      {
+        id: 156, bucket: 3, ch: "Ch 41 — ASP.NET Core Identity",
+        q: "How would you integrate Identity with API authentication using JWT tokens?",
+        a: `<p>Use <code>UserManager</code> / <code>SignInManager</code> to verify credentials on <code>/login</code>, then mint a signed JWT containing user ID, email, and role claims. Register <code>AddJwtBearer</code> as the default auth scheme for API endpoints (or use .NET 8 <code>MapIdentityApi</code> for simple scenarios).</p>`
+      },
+      {
+        id: 157, bucket: 3, ch: "Ch 41 — ASP.NET Core Identity",
+        q: "How do you create and manage custom user stores for NoSQL databases?",
+        a: `<p>Implement <code>IUserStore&lt;TUser&gt;</code> plus optional interfaces (<code>IUserPasswordStore</code>, <code>IUserEmailStore</code>, <code>IUserRoleStore</code>) backed by your MongoDB/CosmosDB/DynamoDB client, and register with <code>AddIdentityCore&lt;TUser&gt;().AddUserStore&lt;MyStore&gt;()</code>.</p>`
+      },
+
+      // Ch 42 - ASP.NET Core Security
+      {
+        id: 158, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "What is CORS, and what are the risks of allowing wide access with it?",
+        a: `<p>CORS (Cross-Origin Resource Sharing) is a browser security mechanism controlling which origins may read responses from your API. Combining <code>AllowAnyOrigin()</code> with credentials enables malicious sites to make authenticated requests on a user's behalf. Always whitelist explicit trusted origins.</p>`
+      },
+      {
+        id: 159, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "How do preflight OPTIONS requests work with CORS?",
+        a: `<p>For non-simple cross-origin requests (e.g., <code>PUT/DELETE</code>, custom headers like <code>Authorization</code>), the browser first sends an <code>OPTIONS</code> request with <code>Origin</code> and <code>Access-Control-Request-Method</code>. The server replies with allowed origins/methods/headers before the browser sends the actual request.</p>`
+      },
+      {
+        id: 160, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "How do you validate a JWT's signature and claims?",
+        a: `<p>Configure <code>TokenValidationParameters</code> in <code>AddJwtBearer</code>: always validate <code>ValidateIssuer</code>, <code>ValidateAudience</code>, <code>ValidateLifetime</code>, and <code>ValidateIssuerSigningKey</code> (using asymmetric RSA/ECDSA keys fetched from JWKS or a strong secret key), with a tight <code>ClockSkew</code>.</p>`
+      },
+      {
+        id: 161, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "What are the security risks associated with refresh tokens?",
+        a: `<p>Because they are long-lived, a leaked refresh token grants persistent account access. Mitigate via <strong>one-time rotation</strong>, <strong>reuse detection</strong> (revoke entire token family if a rotated token is reused), hashing tokens at rest, and storing them in <code>HttpOnly; Secure; SameSite</code> cookies.</p>`
+      },
+      {
+        id: 162, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "How do you invalidate refresh tokens (e.g., on logout or password change)?",
+        a: `<p>Delete or mark the token(s) as revoked in your persistent store (DB/Redis). On password change or detected compromise, revoke <strong>all</strong> active refresh tokens for that user.</p>`
+      },
+      {
+        id: 163, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "What is OAuth 2.0, and how is it used for securing APIs?",
+        a: `<p>OAuth 2.0 is an <strong>authorization delegation framework</strong> allowing clients to obtain scoped access tokens (via Authorization Code + PKCE for user apps, or Client Credentials for machine-to-machine) to call APIs without sharing user passwords.</p>`
+      },
+      {
+        id: 164, bucket: 3, ch: "Ch 42 — ASP.NET Core Security",
+        q: "What is OpenID Connect, and how does it differ from OAuth 2.0?",
+        a: `<p><strong>OAuth 2.0</strong> is for <em>authorization</em> (access tokens to call APIs). <strong>OpenID Connect (OIDC)</strong> is a thin <em>authentication</em> layer built on top of OAuth 2.0 that adds an <strong>ID Token</strong> (JWT) and a <code>/userinfo</code> endpoint verifying who the user is.</p>`
+      },
+
+      // Ch 44 - Caching
+      {
+        id: 165, bucket: 3, ch: "Ch 44 — Caching",
+        q: "What is IDistributedCache, and how does it differ from memory cache?",
+        a: `<p><code>IMemoryCache</code> stores arbitrary .NET objects inside a single server's RAM (nanosecond access, not shared across instances). <code>IDistributedCache</code> stores serialized <code>byte[]</code> in an external store like Redis/SQL — shared across all pods and survives restarts.</p>`
+      },
+      {
+        id: 166, bucket: 3, ch: "Ch 44 — Caching",
+        q: "How do you implement cache expiration and eviction policies for Redis?",
+        a: `<p>Set <strong>TTL</strong> per key using <code>AbsoluteExpirationRelativeToNow</code> or <code>SlidingExpiration</code>. Configure Redis server <code>maxmemory-policy</code> (e.g., <code>allkeys-lru</code> or <code>volatile-lfu</code>) to evict keys gracefully under memory pressure.</p>`
+      },
+      {
+        id: 167, bucket: 3, ch: "Ch 44 — Caching",
+        q: "What is OutputCache in ASP.NET Core, and how do you configure it for endpoints?",
+        a: `<p>OutputCache (ASP.NET Core 7+) caches entire HTTP responses on the server (including headers/status codes). Register with <code>AddOutputCache()</code>, enable <code>app.UseOutputCache()</code>, and attach <code>.CacheOutput(p =&gt; p.Expire(TimeSpan.FromMinutes(5)))</code> to endpoints.</p>`
+      },
+      {
+        id: 168, bucket: 3, ch: "Ch 44 — Caching",
+        q: "How can you vary OutputCache by request parameters or user identity?",
+        a: `<p>Use <code>.SetVaryByQuery("page", "search")</code>, <code>.SetVaryByRouteValue("id")</code>, <code>.SetVaryByHeader("Accept-Language")</code>, or a custom <code>IOutputCachePolicy</code> that adds the authenticated user's ID to <code>VaryByValues</code>.</p>`
+      },
+      {
+        id: 169, bucket: 3, ch: "Ch 44 — Caching",
+        q: "What is HybridCache, and how does it combine in-memory and distributed caching?",
+        a: `<p>Introduced in .NET 9, <code>HybridCache</code> replaces both <code>IMemoryCache</code> and <code>IDistributedCache</code> with a unified API (<code>GetOrCreateAsync</code>) that provides <strong>stampede protection</strong> (coalescing concurrent misses), built-in serialization, and tag-based invalidation.</p>`
+      },
+      {
+        id: 170, bucket: 3, ch: "Ch 44 — Caching",
+        q: "How do you use HybridCache with an L1/L2 strategy in ASP.NET Core?",
+        a: `<p>Register an <code>IDistributedCache</code> (e.g., Redis) as L2 alongside <code>AddHybridCache()</code>. Reads check local in-memory <strong>L1</strong> first, then Redis <strong>L2</strong>, then invoke the factory once on a miss — populating both L2 and L1 automatically.</p>`
+      },
+      {
+        id: 171, bucket: 3, ch: "Ch 44 — Caching",
+        q: "What is FusionCache, and what problem from HybridCache does it solve?",
+        a: `<p>FusionCache is a mature open-source library adding <strong>fail-safe</strong> (serve stale data if the DB/Redis is down), <strong>soft/hard timeouts</strong> (eager refresh), and a <strong>Redis backplane</strong> to invalidate L1 caches across all nodes automatically (a gap in baseline HybridCache).</p>`
+      },
+
+      // Ch 49 - Task Scheduling
+      {
+        id: 172, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "What is a background service in ASP.NET Core? When is it started and stopped?",
+        a: `<p><code>BackgroundService</code> is an abstract base class implementing <code>IHostedService</code>. You override <code>ExecuteAsync(CancellationToken)</code>. It starts during host startup and receives cancellation during graceful shutdown (<code>StopAsync</code>).</p>`
+      },
+      {
+        id: 173, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "What's the difference between a background service and an IHostedService?",
+        a: `<p><code>IHostedService</code> requires implementing both <code>StartAsync</code> and <code>StopAsync</code> manually. <code>BackgroundService</code> simplifies long-running loops by managing the task lifecycle and exposing a single <code>ExecuteAsync(CancellationToken)</code> method.</p>`
+      },
+      {
+        id: 174, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "What happens if an unhandled exception occurs in a background service?",
+        a: `<p>Since .NET 6, the default <code>BackgroundServiceExceptionBehavior.StopHost</code> logs the exception and <strong>stops the entire application host</strong> (fail-fast). Always wrap loop iterations in <code>try/catch</code> for transient errors.</p>`
+      },
+      {
+        id: 175, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "How do you schedule recurring tasks using Quartz.NET with cron expressions?",
+        a: `<p>Implement <code>IJob</code>, register with <code>AddQuartz(q =&gt; { q.AddJob&lt;MyJob&gt;(key); q.AddTrigger(t =&gt; t.ForJob(key).WithCronSchedule("0 0/5 * * * ?")); })</code>, and add <code>AddQuartzHostedService()</code>.</p>`
+      },
+      {
+        id: 176, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "How do you inject dependencies into Quartz jobs?",
+        a: `<p><code>Quartz.Extensions.Hosting</code> wires up a DI-aware job factory automatically, creating a fresh DI scope per job execution so you can safely inject scoped services like <code>DbContext</code> directly into the job constructor.</p>`
+      },
+      {
+        id: 177, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "What strategies can you use to avoid running the same scheduled job multiple times across instances?",
+        a: `<p>Use <strong>distributed locking</strong> (Redis RedLock / PostgreSQL advisory locks), Quartz.NET <strong>clustered persistent job store</strong> (JDBC/ADO.NET), <strong>Hangfire</strong> with a shared DB, or external single-run orchestrators (Kubernetes CronJobs, Azure Functions).</p>`
+      },
+      {
+        id: 178, bucket: 3, ch: "Ch 49 — Task Scheduling",
+        q: "How would you architect a solution for distributed scheduling across multiple servers?",
+        a: `<p>Decouple scheduling from execution: a clustered scheduler (Quartz/Hangfire/K8s CronJob) fires idempotent <strong>command messages</strong> into a durable broker (RabbitMQ/SQS/Azure Service Bus). Multiple worker instances consume, process, and retry independently with dead-letter queues.</p>`
+      },
+
+      // Ch 50 - Event Messaging
+      {
+        id: 179, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "What is MediatR, and what pattern does it implement?",
+        a: `<p>MediatR is an in-process messaging library implementing the <strong>Mediator pattern</strong>. It decouples request senders (controllers/endpoints) from handlers (<code>IRequest&lt;T&gt;</code> / <code>IRequestHandler</code>) and supports cross-cutting <code>IPipelineBehavior</code> (logging, validation, transactions).</p>`
+      },
+      {
+        id: 180, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "How do you send and handle notifications using MediatR?",
+        a: `<p>Define a record implementing <code>INotification</code>, create one or more <code>INotificationHandler&lt;T&gt;</code> classes, and broadcast with <code>await mediator.Publish(new OrderCreatedEvent(id), ct)</code>.</p>`
+      },
+      {
+        id: 181, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "What are potential drawbacks of overusing MediatR in a project?",
+        a: `<p>Excessive indirection ("Go to Definition" jumps to an interface instead of the handler), hidden coupling inside pipeline behaviors, and bloated single-action handlers where a direct service/method call would be simpler and faster.</p>`
+      },
+      {
+        id: 182, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "What is MassTransit, and what role does it play in event-driven architecture?",
+        a: `<p>MassTransit is a distributed application framework abstracting message brokers (RabbitMQ, Azure Service Bus, SQS, Kafka). It handles serialization, topology/exchange setup, retries, outbox patterns, consumer pipelines, and distributed sagas.</p>`
+      },
+      {
+        id: 183, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "How do you configure MassTransit with RabbitMQ or another message broker?",
+        a: `<pre class="code-block"><code>builder.Services.AddMassTransit(x => {
+    x.AddConsumers(typeof(Program).Assembly);
+    x.UsingRabbitMq((ctx, cfg) => {
+        cfg.Host("localhost", "/", h => { h.Username("guest"); h.Password("guest"); });
+        cfg.ConfigureEndpoints(ctx);
+    });
+});</code></pre>`
+      },
+      {
+        id: 184, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "How do you define and consume messages (events / commands) using MassTransit?",
+        a: `<p>Define immutable contracts as records (e.g., <code>public record OrderSubmitted(Guid OrderId);</code>). Implement <code>IConsumer&lt;OrderSubmitted&gt;</code> with <code>Consume(ConsumeContext&lt;OrderSubmitted&gt; context)</code>. Publish events with <code>IPublishEndpoint.Publish</code>; send commands with <code>ISendEndpointProvider</code>.</p>`
+      },
+      {
+        id: 185, bucket: 3, ch: "Ch 50 — Event Messaging",
+        q: "What are advanced features of MassTransit such as sagas or message-retry policies?",
+        a: `<p><strong>Sagas (Automatonymous state machines):</strong> Coordinate long-running distributed workflows/compensations (e.g., Order &rarr; Payment &rarr; Inventory) with persisted state. <strong>Retry policies:</strong> In-memory retries (<code>UseMessageRetry</code>), delayed redelivery, and automatic <code>_error</code> dead-letter queues.</p>`
+      },
+
+      // ---------------- BUCKET 4: SYSTEM DESIGN AND ARCHITECTURE (Q186–Q215) ----------------
+      // Ch 51 - APIs, SDKs and Resilience
+      {
+        id: 186, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What happens if you create a new HttpClient for every API call?",
+        a: `<p>Even inside a <code>using</code> block, disposing <code>HttpClient</code> leaves underlying TCP sockets in <code>TIME_WAIT</code> (~2–4 minutes), causing <strong>socket exhaustion</strong> (<code>SocketException</code>) under load. Conversely, a naive <code>static HttpClient</code> misses DNS updates unless configured with <code>PooledConnectionLifetime</code>.</p>`
+      },
+      {
+        id: 187, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What is HttpClientFactory, and why was it introduced in ASP.NET Core?",
+        a: `<p><code>IHttpClientFactory</code> pools and recycles the underlying <code>HttpMessageHandler</code> instances (default every 2 minutes), preventing both <strong>socket exhaustion</strong> and <strong>stale DNS</strong> while enabling DI, logging, named/typed clients, and Polly resilience handlers.</p>`
+      },
+      {
+        id: 188, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What is a typed client, and how is it different from a named client?",
+        a: `<p>A <strong>named client</strong> is resolved via <code>factory.CreateClient("GitHub")</code> using string keys (error-prone). A <strong>typed client</strong> encapsulates <code>HttpClient</code> in a dedicated strongly-typed class registered with <code>AddHttpClient&lt;GitHubClient&gt;()</code> and injected directly via DI.</p>`
+      },
+      {
+        id: 189, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What is Refit, and how do you define an API interface using it?",
+        a: `<p>Refit turns a REST API into a live strongly-typed C# interface using attributes (generating the implementation at compile time via source generators):</p>
+        <pre class="code-block"><code>public interface IUsersApi {
+    [Get("/users/{id}")]
+    Task&lt;UserDto&gt; GetUserAsync(int id, CancellationToken ct);
+}</code></pre>`
+      },
+      {
+        id: 190, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What is a DelegatingHandler, and what are the common use cases?",
+        a: `<p><code>DelegatingHandler</code> is like <strong>outgoing HTTP middleware</strong> wrapping an <code>HttpClient</code> pipeline. Common uses: attaching Bearer auth tokens, correlation/trace headers, logging, custom retries, and API key injection.</p>`
+      },
+      {
+        id: 191, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "What is Polly, and how is it used with HttpClientFactory?",
+        a: `<p>Polly is a .NET resilience and transient-fault-handling library (retries, circuit breakers, timeouts, fallbacks, hedging). In .NET 8+, <code>AddStandardResilienceHandler()</code> (built on Polly v8) attaches best-practice pipelines to any <code>IHttpClientBuilder</code> in one line.</p>`
+      },
+      {
+        id: 192, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "Give an example of adding a retry policy using Polly to an HttpClientFactory.",
+        a: `<pre class="code-block"><code>builder.Services.AddHttpClient&lt;WeatherClient&gt;()
+    .AddResilienceHandler("retry", b => {
+        b.AddRetry(new HttpRetryStrategyOptions {
+            MaxRetryAttempts = 3,
+            BackoffType = DelayBackoffType.Exponential,
+            UseJitter = true
+        });
+    });</code></pre>`
+      },
+      {
+        id: 193, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "How do you implement the circuit-breaker strategy with Polly?",
+        a: `<p>A circuit breaker monitors failure ratio over a sampling window. When failures cross the threshold, it transitions <strong>Closed &rarr; Open</strong> (failing fast immediately to protect the struggling downstream service). After a break duration, it goes <strong>Half-Open</strong> to send a probe request.</p>`
+      },
+      {
+        id: 194, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "How do you implement a fallback strategy with Polly?",
+        a: `<p>Configure <code>AddFallback</code> to return a safe default value, cached response, or degraded payload when retries/circuit breakers fail, preventing cascading outages in the caller.</p>`
+      },
+      {
+        id: 195, bucket: 4, ch: "Ch 51 — APIs, SDKs and Resilience",
+        q: "How do you handle authentication and token refresh for outgoing HTTP requests?",
+        a: `<p>Use a custom <code>DelegatingHandler</code> (or the <code>Duende.AccessTokenManagement</code> library) that caches the access token, checks expiry before sending, refreshes it safely under a <code>SemaphoreSlim</code>, attaches <code>Authorization: Bearer ...</code>, and retries once on <code>401</code>.</p>`
+      },
+
+      // Ch 52 - OpenTelemetry & Observability
+      {
+        id: 196, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "What are the three pillars of observability in OpenTelemetry?",
+        a: `<p><strong>1. Logs</strong> (discrete timestamped events), <strong>2. Metrics</strong> (numeric aggregations over time — counters, gauges, histograms), and <strong>3. Traces</strong> (end-to-end distributed request flow across services).</p>`
+      },
+      {
+        id: 197, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "What is the OpenTelemetry Collector, and what role does it play?",
+        a: `<p>A vendor-agnostic proxy/agent that <strong>receives</strong> telemetry (via OTLP), <strong>processes</strong> it (batching, sampling, PII scrubbing, enrichment), and <strong>exports</strong> it to one or more backends (Jaeger, Prometheus, Grafana, Datadog) — decoupling your apps from vendors.</p>`
+      },
+      {
+        id: 198, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "Explain what a span and a trace are in the context of distributed tracing.",
+        a: `<p>A <strong>Trace</strong> represents the entire end-to-end journey of a request across microservices (identified by <code>TraceId</code>). A <strong>Span</strong> (<code>System.Diagnostics.Activity</code> in .NET) represents a single unit of work inside that trace (HTTP call, SQL query, method), forming a parent-child tree.</p>`
+      },
+      {
+        id: 199, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "How do you handle distributed context propagation (baggage) between microservices?",
+        a: `<p>OTel automatically injects and extracts W3C Trace Context headers (<code>traceparent</code>, <code>tracestate</code>) and optional key-value <code>baggage</code> headers across <code>HttpClient</code>, gRPC, and message brokers so downstream services continue the same trace.</p>`
+      },
+      {
+        id: 200, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "Explain sampling in OTel, and why you would use different sampling strategies.",
+        a: `<p>Recording 100% of traces at high scale is prohibitively expensive. <strong>Head-based sampling</strong> decides at the start of a request (cheap, e.g., 10% traffic). <strong>Tail-based sampling</strong> (in the Collector) decides after the trace completes — letting you keep 100% of <em>errors and slow requests</em> while sampling normal 200s.</p>`
+      },
+      {
+        id: 201, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "How do you create custom metrics (counters, histograms) in .NET?",
+        a: `<pre class="code-block"><code>var meter = new Meter("MyApp.Orders");
+var ordersCreated = meter.CreateCounter&lt;long&gt;("orders.created");
+var processingMs = meter.CreateHistogram&lt;double&gt;("orders.duration.ms");
+ordersCreated.Add(1, new KeyValuePair&lt;string, object?&gt;("region", "in"));</code></pre>`
+      },
+      {
+        id: 202, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "What are trace links in OpenTelemetry, and when are they useful?",
+        a: `<p>Trace links associate a span with one or more <em>separate</em> traces without a strict parent-child hierarchy — ideal for <strong>batch processors</strong> (one consumer processing messages from 10 producer traces) or fan-in async workflows.</p>`
+      },
+      {
+        id: 203, bucket: 4, ch: "Ch 52 — OpenTelemetry & Observability",
+        q: "How do you configure OpenTelemetry to handle high-cardinality data in metrics?",
+        a: `<p>Never put unbounded values (UserId, OrderId, raw URLs) as metric tags/labels — they cause metric-series explosions and OOM backends. Put high-cardinality data on <strong>spans/logs</strong> instead, and use OTel <code>Views</code> to drop/restrict noisy attributes.</p>`
+      },
+
+      // Ch 54 - Build & Deploy / Distributed Systems
+      {
+        id: 204, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "What is the difference between framework-dependent and self-contained deployment?",
+        a: `<p><strong>Framework-dependent:</strong> Tiny output; requires the matching .NET runtime installed on the target host. <strong>Self-contained:</strong> Bundles the .NET runtime with your app; runs anywhere with no preinstalled runtime, at the cost of a larger deployment artifact.</p>`
+      },
+      {
+        id: 205, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you publish a .NET app for a specific runtime (e.g., win-x64, linux-x64)?",
+        a: `<pre class="code-block"><code>dotnet publish -c Release -r linux-x64 --self-contained true</code></pre>`
+      },
+      {
+        id: 206, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you configure environment-specific appsettings files in the publish output?",
+        a: `<p>Keep <code>appsettings.json</code> (base) and <code>appsettings.{Environment}.json</code> in the output, and set <code>ASPNETCORE_ENVIRONMENT</code> (e.g., <code>Production</code>, <code>Staging</code>) in your host/container. Override secrets with environment variables or a secret store.</p>`
+      },
+      {
+        id: 207, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you write a Dockerfile for an ASP.NET Core app?",
+        a: `<p>Use a multi-stage build: restore/build/publish in <code>mcr.microsoft.com/dotnet/sdk:9.0</code>, then copy only the published output into the lean <code>mcr.microsoft.com/dotnet/aspnet:9.0</code> runtime image running as the non-root <code>$APP_UID</code> user.</p>`
+      },
+      {
+        id: 208, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "What is a multi-stage Docker build, and why should you use it?",
+        a: `<p>It separates the <strong>build stage</strong> (heavy SDK, compilers, source code) from the final <strong>runtime stage</strong> (only compiled binaries + runtime). This drastically shrinks image size, speeds up deployments, and reduces attack surface.</p>`
+      },
+      {
+        id: 209, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you optimize Docker image size for .NET apps?",
+        a: `<p>Use <strong>multi-stage builds</strong>, base on <strong>Alpine</strong> or <strong>Chiseled Ubuntu</strong> images (no shell/package manager), copy <code>.csproj</code> first to maximize Docker layer caching for <code>dotnet restore</code>, and consider Native AOT or trimming where compatible.</p>`
+      },
+      {
+        id: 210, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you pass environment variables and configuration to a Docker container?",
+        a: `<p>Via <code>-e</code> flags, <code>--env-file</code>, or Docker Compose <code>environment:</code>. ASP.NET Core maps double underscores (<code>__</code>) to nested config keys — e.g., <code>ConnectionStrings__Default=...</code> overrides <code>ConnectionStrings:Default</code>.</p>`
+      },
+      {
+        id: 211, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you configure a Docker Compose file for an ASP.NET Core app with PostgreSQL and Redis?",
+        a: `<p>Define services for <code>api</code>, <code>postgres</code>, and <code>redis</code> on a shared Compose network. Reference containers by service name (<code>Host=postgres;...</code>), persist DB data with named volumes, and use <code>depends_on</code> with <code>condition: service_healthy</code>.</p>`
+      },
+      {
+        id: 212, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you use health checks in Docker Compose for .NET services?",
+        a: `<p>Add a <code>healthcheck:</code> block (e.g., <code>pg_isready</code> for Postgres, <code>redis-cli ping</code> for Redis, or HTTP probe against <code>/health</code>) with <code>interval</code>, <code>timeout</code>, and <code>retries</code> so dependent APIs wait until infrastructure is genuinely ready.</p>`
+      },
+      {
+        id: 213, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "What is .NET Aspire, and how does it simplify local development?",
+        a: `<p>.NET Aspire is an opinionated cloud-native orchestration stack. In a C# <code>AppHost</code> project, you declare APIs, PostgreSQL, Redis, and RabbitMQ in code. Press F5 and Aspire launches all containers, wires connection strings/service discovery automatically, and opens a built-in observability dashboard.</p>`
+      },
+      {
+        id: 214, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you deploy an Aspire application to Docker Compose?",
+        a: `<p>Use <strong>Aspire tooling</strong> (e.g., <code>aspire publish</code> / Aspir8 / Docker Compose publisher integration) to generate a production <code>docker-compose.yml</code> and environment files directly from your <code>AppHost</code> graph.</p>`
+      },
+      {
+        id: 215, bucket: 4, ch: "Ch 54 — Build & Deploy / Distributed Systems",
+        q: "How do you configure OpenTelemetry observability with Aspire?",
+        a: `<p>Aspire's <code>ServiceDefaults</code> template calls <code>builder.AddServiceDefaults()</code>, which configures OpenTelemetry logging, metrics, distributed tracing, health checks, and HTTP resilience automatically — exporting to the Aspire Dashboard locally or any OTLP endpoint in production via <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>.</p>`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY_MASTERED = 'dotnet_playbook_mastered_v1';
+    const STORAGE_KEY_BOOKMARKED = 'dotnet_playbook_bookmarked_v1';
+    const STORAGE_KEY_THEME = 'dotnet_playbook_theme_v1';
+
+    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '[]'));
+    let bookmarked = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_BOOKMARKED) || '[]'));
+    let activeBucket = 'all';
+    let activeChapter = null;
+    let searchQuery = '';
+    let onlyUnmastered = false;
+    let onlyBookmarked = false;
+    let expandedIds = new Set();
+
+    // DOM References
+    const questionsContainer = document.getElementById('questionsContainer');
+    const sidebarNav = document.getElementById('sidebarNav');
+    const bucketChips = document.getElementById('bucketChips');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const filterUnmasteredBtn = document.getElementById('filterUnmasteredBtn');
+    const filterBookmarkedBtn = document.getElementById('filterBookmarkedBtn');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const masteredCountEl = document.getElementById('masteredCount');
+    const bookmarkedCountEl = document.getElementById('bookmarkedCount');
+    const headerProgressBar = document.getElementById('headerProgressBar');
+    const headerProgressText = document.getElementById('headerProgressText');
+    const emptyState = document.getElementById('emptyState');
+    const activeChapterIndicator = document.getElementById('activeChapterIndicator');
+    const activeChapterText = document.getElementById('activeChapterText');
+    const clearChapterBtn = document.getElementById('clearChapterBtn');
+
+    // Theme Initialization
+    const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+    if (savedTheme === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    });
+
+    // Save state helpers
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify([...mastered]));
+      localStorage.setItem(STORAGE_KEY_BOOKMARKED, JSON.stringify([...bookmarked]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = mastered.size;
+      const pct = Math.round((count / QUESTIONS.length) * 100);
+      headerProgressBar.style.width = `${pct}%`;
+      headerProgressText.textContent = `${count}/${QUESTIONS.length}`;
+      masteredCountEl.textContent = count;
+      bookmarkedCountEl.textContent = bookmarked.size;
+    }
+
+    // Build Bucket Filter Chips
+    function renderBucketChips() {
+      const allBtn = `<button data-bucket="all" class="bucket-chip px-3 py-1.5 text-xs font-semibold rounded-full transition border ${activeBucket === 'all' ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">All Buckets (215)</button>`;
+      const chips = BUCKETS.map(b => {
+        const count = QUESTIONS.filter(q => q.bucket === b.id).length;
+        const isActive = activeBucket === b.id;
+        return `<button data-bucket="${b.id}" class="bucket-chip px-3 py-1.5 text-xs font-semibold rounded-full transition border ${isActive ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">B${b.id}: ${b.name} (${count})</button>`;
+      }).join('');
+      bucketChips.innerHTML = allBtn + chips;
+
+      bucketChips.querySelectorAll('.bucket-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.bucket;
+          activeBucket = val === 'all' ? 'all' : Number(val);
+          activeChapter = null;
+          renderBucketChips();
+          renderSidebar();
+          renderQuestions();
+        });
+      });
+    }
+
+    // Build Sidebar Navigation (Buckets + Chapters)
+    function renderSidebar() {
+      const html = BUCKETS.map(b => {
+        const bQuestions = QUESTIONS.filter(q => q.bucket === b.id);
+        const chapters = [...new Set(bQuestions.map(q => q.ch))];
+        const bMastered = bQuestions.filter(q => mastered.has(q.id)).length;
+
+        const chapterLinks = chapters.map(ch => {
+          const chCount = bQuestions.filter(q => q.ch === ch).length;
+          const isChActive = activeChapter === ch;
+          return `<button data-ch="${ch.replace(/"/g, '&quot;')}" data-bucket="${b.id}" class="chapter-nav-btn w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${isChActive ? 'bg-brand-500/15 text-brand-600 dark:text-brand-300 font-semibold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+            <span class="truncate">${ch}</span>
+            <span class="text-[10px] opacity-70 tabular-nums shrink-0">${chCount}</span>
+          </button>`;
+        }).join('');
+
+        return `<div>
+          <div class="flex items-center justify-between px-2 mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Bucket ${b.id}</span>
+            <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">${bMastered}/${bQuestions.length}</span>
+          </div>
+          <div class="space-y-0.5">${chapterLinks}</div>
+        </div>`;
+      }).join('');
+
+      sidebarNav.innerHTML = html;
+
+      sidebarNav.querySelectorAll('.chapter-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChapter = btn.dataset.ch;
+          activeBucket = Number(btn.dataset.bucket);
+          renderBucketChips();
+          renderSidebar();
+          renderQuestions();
+          // Close mobile drawer
+          document.getElementById('sidebar').classList.add('-translate-x-full');
+          document.getElementById('sidebarBackdrop').classList.add('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Filter Logic
+    function getFilteredQuestions() {
+      const qLower = searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter(item => {
+        if (activeBucket !== 'all' && item.bucket !== activeBucket) return false;
+        if (activeChapter && item.ch !== activeChapter) return false;
+        if (onlyUnmastered && mastered.has(item.id)) return false;
+        if (onlyBookmarked && !bookmarked.has(item.id)) return false;
+        if (qLower) {
+          const hay = (`q${item.id} ${item.ch} ${item.q} ${item.a}`).toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+    }
+
+    // Render Questions List
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      visibleCountEl.textContent = filtered.length;
+
+      if (activeChapter) {
+        activeChapterIndicator.classList.remove('hidden');
+        activeChapterIndicator.classList.add('flex');
+        activeChapterText.textContent = activeChapter;
+      } else {
+        activeChapterIndicator.classList.add('hidden');
+        activeChapterIndicator.classList.remove('flex');
+      }
+
+      if (filtered.length === 0) {
+        questionsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      questionsContainer.innerHTML = filtered.map(item => {
+        const isOpen = expandedIds.has(item.id);
+        const isMastered = mastered.has(item.id);
+        const isBookmarked = bookmarked.has(item.id);
+        return `
+          <article id="q-${item.id}" class="accordion-item ${isOpen ? 'open' : ''} bg-white dark:bg-[#111827] border ${isMastered ? 'border-emerald-500/40 dark:border-emerald-500/30' : 'border-slate-200 dark:border-slate-800'} rounded-2xl transition hover:border-brand-500/40">
+            <div class="flex items-start gap-3 p-4 sm:p-5 cursor-pointer select-none question-header" data-id="${item.id}">
+              <!-- Mastered Checkbox -->
+              <button class="master-btn mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${isMastered ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-emerald-500'}" data-id="${item.id}" title="Mark as Mastered" aria-label="Mark Q${item.id} as mastered">
+                ${isMastered ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+
+              <!-- Title & Meta -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-300 tabular-nums">Q${item.id}</span>
+                  <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${item.ch}</span>
+                </div>
+                <h2 class="text-sm sm:text-[15px] font-semibold leading-snug ${isMastered ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}">${item.q}</h2>
+              </div>
+
+              <!-- Bookmark & Chevron -->
+              <div class="flex items-center gap-1.5 shrink-0 ml-1">
+                <button class="bookmark-btn p-1.5 rounded-lg transition ${isBookmarked ? 'text-amber-500 bg-amber-500/10' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800'}" data-id="${item.id}" title="Bookmark Question" aria-label="Bookmark Q${item.id}">
+                  <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </button>
+                <svg class="accordion-chevron w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 sm:px-5 pb-5 pl-12 sm:pl-13 pt-1 border-t border-slate-100 dark:border-slate-800/70 answer-body text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  ${item.a}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach card events
+      questionsContainer.querySelectorAll('.question-header').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.master-btn') || e.target.closest('.bookmark-btn')) return;
+          const id = Number(el.dataset.id);
+          const card = el.closest('.accordion-item');
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+            card.classList.remove('open');
+          } else {
+            expandedIds.add(id);
+            card.classList.add('open');
+          }
+        });
+      });
+
+      questionsContainer.querySelectorAll('.master-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.id);
+          if (mastered.has(id)) mastered.delete(id);
+          else mastered.add(id);
+          saveState();
+          renderSidebar();
+          renderQuestions();
+        });
+      });
+
+      questionsContainer.querySelectorAll('.bookmark-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.id);
+          if (bookmarked.has(id)) bookmarked.delete(id);
+          else bookmarked.add(id);
+          saveState();
+          renderQuestions();
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    clearChapterBtn.addEventListener('click', () => {
+      activeChapter = null;
+      renderSidebar();
+      renderQuestions();
+    });
+
+    filterUnmasteredBtn.addEventListener('click', () => {
+      onlyUnmastered = !onlyUnmastered;
+      filterUnmasteredBtn.classList.toggle('bg-emerald-600', onlyUnmastered);
+      filterUnmasteredBtn.classList.toggle('text-white', onlyUnmastered);
+      filterUnmasteredBtn.classList.toggle('border-emerald-600', onlyUnmastered);
+      renderQuestions();
+    });
+
+    filterBookmarkedBtn.addEventListener('click', () => {
+      onlyBookmarked = !onlyBookmarked;
+      filterBookmarkedBtn.classList.toggle('bg-amber-500', onlyBookmarked);
+      filterBookmarkedBtn.classList.toggle('text-white', onlyBookmarked);
+      filterBookmarkedBtn.classList.toggle('border-amber-500', onlyBookmarked);
+      renderQuestions();
+    });
+
+    let allExpanded = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      const filtered = getFilteredQuestions();
+      if (allExpanded) {
+        filtered.forEach(q => expandedIds.add(q.id));
+        toggleAllBtn.textContent = 'Collapse All';
+      } else {
+        expandedIds.clear();
+        toggleAllBtn.textContent = 'Expand All';
+      }
+      renderQuestions();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeBucket = 'all';
+      activeChapter = null;
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      onlyUnmastered = false;
+      onlyBookmarked = false;
+      filterUnmasteredBtn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      filterBookmarkedBtn.classList.remove('bg-amber-500', 'text-white', 'border-amber-500');
+      renderBucketChips();
+      renderSidebar();
+      renderQuestions();
+    });
+
+    // Mobile Sidebar
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      sidebarBackdrop.classList.remove('hidden');
+    });
+    const closeDrawer = () => {
+      sidebar.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    };
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeDrawer);
+    sidebarBackdrop.addEventListener('click', closeDrawer);
+
+    // Custom Reset Modal (No alert/confirm)
+    const confirmModal = document.getElementById('confirmModal');
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      mastered.clear();
+      bookmarked.clear();
+      saveState();
+      renderSidebar();
+      renderQuestions();
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+
+    // Initial Render
+    updateProgressUI();
+    renderBucketChips();
+    renderSidebar();
+    renderQuestions();
+  </script>
+</body>
+</html>
